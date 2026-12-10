@@ -1,0 +1,52 @@
+/* Shared frame for the four example screens only. */
+body {
+    margin: 0;
+}
+.sc-screenbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    background: var(--surface-inverse);
+    color: var(--primary-200);
+    font-size: 14px;
+}
+.sc-screenbar a {
+    color: var(--white);
+}
+.sc-screenbar nav {
+    display: flex;
+    gap: 14px;
+    margin-left: auto;
+    flex-wrap: wrap;
+}
+.sc-screenbar nav a {
+    color: var(--primary-200);
+    text-decoration: none;
+}
+.sc-screenbar nav a[aria-current='page'] {
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.go-app {
+    min-height: calc(100vh - 41px);
+}
+.go-app > .go-side {
+    top: 0;
+}
+
+.go-skip {
+    position: absolute;
+    top: -80px;
+    left: 16px;
+    z-index: 100;
+    padding: 10px 14px;
+    background: var(--surface-inverse);
+    color: var(--text-on-inverse);
+    border-radius: var(--radius-md);
+}
+.go-skip:focus {
+    top: 12px;
+}

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Statistics · GastrOptim</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="stylesheet" href="css/tokens.css" />
+        <link rel="stylesheet" href="css/components.css" />
+        <link rel="stylesheet" href="css/screens.css" />
+    </head>
+    <body data-demo-actions>
+        <a class="go-skip" href="#main">Skip to content</a>
+        <div class="sc-screenbar">
+            <a href="index.html">← Component library</a>
+            <nav aria-label="Screens">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="patients.html">Patient list</a>
+                <a href="patient.html">Patient card</a>
+                <a href="statistics.html" aria-current="page">Statistics</a>
+            </nav>
+        </div>
+        <div class="go-app">
+            <aside class="go-side">
+                <div class="go-side__brand">
+                    <img src="img/mark.png" alt="" width="48" height="48" />
+                    <!-- prettier-ignore -->
+                    <span class="go-side__word">Gastr<span>Optim</span></span>
+                </div>
+                <nav class="go-nav" aria-label="Main">
+                    <a href="dashboard.html" class="go-nav__item">
+                        <span class="go-icon go-icon--home" aria-hidden="true"></span>
+                        Dashboard
+                    </a>
+                    <a href="patients.html" class="go-nav__item">
+                        <span class="go-icon go-icon--patients" aria-hidden="true"></span>
+                        Patient list
+                    </a>
+                    <span class="go-nav__item is-disabled" aria-disabled="true" title="Not included in this excerpt">
+                        <span class="go-icon go-icon--bell" aria-hidden="true"></span>
+                        Notifications
+                    </span>
+                    <a href="statistics.html" class="go-nav__item is-on" aria-current="page">
+                        <span class="go-icon go-icon--chart" aria-hidden="true"></span>
+                        Statistics
+                    </a>
+                    <span class="go-nav__item is-disabled" aria-disabled="true" title="Not included in this excerpt">
+                        <span class="go-icon go-icon--settings" aria-hidden="true"></span>
+                        Settings
+                    </span>
+                </nav>
+                <div class="go-side__user">
+                    <span class="go-avatar go-avatar--m go-avatar--brand" aria-label="Dr. Claire Martin" role="img">
+                        DC
+                    </span>
+                    <div>
+                        <div class="go-side__uname">Dr. Claire Martin</div>
+                        <div class="go-side__urole">Doctor</div>
+                        <span class="go-side__active">
+                            <span class="go-badge__dot"></span>
+                            Active
+                        </span>
+                    </div>
+                </div>
+                <button type="button" class="go-nav__item go-side__out">
+                    <span class="go-icon go-icon--logout" aria-hidden="true"></span>
+                    Log out
+                </button>
+            </aside>
+            <main class="go-main" id="main">
+                <div class="go-wrap">
+                    <header class="go-pagehead">
+                        <h1>Statistics</h1>
+                        <div class="go-actions">
+                            <button
+                                type="button"
+                                aria-label="Export"
+                                title="Export"
+                                class="go-ibtn go-ibtn--outline go-ibtn--square go-ibtn--m"
+                            >
+                                <span class="go-icon go-icon--upload" aria-hidden="true"></span>
+                            </button>
+                            <button
+                                type="button"
+                                aria-label="Help"
+                                title="Help"
+                                class="go-ibtn go-ibtn--outline go-ibtn--square go-ibtn--m"
+                            >
+                                <span class="go-icon go-icon--help" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </header>
+                    <div class="go-toolbar">
+                        <div class="go-seg" data-demo-period="stats" role="radiogroup" aria-label="Period">
+                            <button
+                                type="button"
+                                role="radio"
+                                aria-checked="true"
+                                class="go-seg__item is-on"
+                                data-period="week"
+                            >
+                                This week
+                            </button>
+                            <button
+                                type="button"
+                                role="radio"
+                                aria-checked="false"
+                                class="go-seg__item"
+                                data-period="month"
+                            >
+                                Last 30 days
+                            </button>
+                            <button
+                                type="button"
+                                role="radio"
+                                aria-checked="false"
+                                class="go-seg__item"
+                                data-period="custom"
+                            >
+                                Custom
+                            </button>
+                        </div>
+                        <span class="go-meta">1–7 Apr 2025 · 12 colonoscopies</span>
+                    </div>
+                    <div class="go-section">
+                        <h2 class="go-section__title">Detection metrics</h2>
+                        <span class="go-section__rule"></span>
+                    </div>
+                    <section class="go-card go-metric go-metric--hero">
+                        <div class="go-metric__head">
+                            <div>
+                                <h3 class="go-metric__title">Adenoma detection rate</h3>
+                            </div>
+                            <div class="go-metric__right">
+                                <span class="go-badge go-badge--on-dark">
+                                    <span class="go-badge__dot"></span>
+                                    Above target
+                                </span>
+                            </div>
+                        </div>
+                        <div class="go-metric__valrow">
+                            <span class="go-metric__value">42%</span>
+                            <span class="go-metric__delta">+4 pts vs March</span>
+                        </div>
+                        <div
+                            class="go-progress go-progress--brand"
+                            role="progressbar"
+                            aria-valuenow="42"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-label="Adenoma detection rate"
+                        >
+                            <div class="go-progress__track">
+                                <div class="go-progress__bar" style="width: 42%"></div>
+                            </div>
+                            <div class="go-progress__target" style="left: 25%" title="Target 25%"></div>
+                        </div>
+                        <div class="go-metric__sub">Screening colonoscopies · target ≥ 25%</div>
+                    </section>
+                    <div class="go-g2">
+                        <section class="go-card go-metric">
+                            <div class="go-metric__head">
+                                <div>
+                                    <h3 class="go-metric__title">ADR · FIT+ colonoscopies</h3>
+                                    <div class="go-metric__sub">FIT+ procedures · target ≥ 45%</div>
+                                </div>
+                                <div class="go-metric__right">
+                                    <span class="go-badge go-badge--reco-proposal">
+                                        <span class="go-badge__dot"></span>
+                                        Below target
+                                    </span>
+                                    <span class="go-metric__info" title="How this is calculated">
+                                        <span class="go-icon go-icon--info go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="go-metric__valrow">
+                                <span class="go-metric__value">38%</span>
+                            </div>
+                            <div
+                                class="go-progress go-progress--attention"
+                                role="progressbar"
+                                aria-valuenow="38"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-label="ADR · FIT+ colonoscopies"
+                            >
+                                <div class="go-progress__track">
+                                    <div class="go-progress__bar" style="width: 38%"></div>
+                                </div>
+                                <div class="go-progress__target" style="left: 45%" title="Target 45%"></div>
+                            </div>
+                        </section>
+                        <section class="go-card go-metric">
+                            <div class="go-metric__head">
+                                <div>
+                                    <h3 class="go-metric__title">Polyp detection rate</h3>
+                                    <div class="go-metric__sub">All procedures · target ≥ 40%</div>
+                                </div>
+                                <div class="go-metric__right">
+                                    <span class="go-badge go-badge--reco-done">
+                                        <span class="go-badge__dot"></span>
+                                        OK
+                                    </span>
+                                    <span class="go-metric__info" title="How this is calculated">
+                                        <span class="go-icon go-icon--info go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="go-metric__valrow">
+                                <span class="go-metric__value">55%</span>
+                            </div>
+                            <div
+                                class="go-progress go-progress--brand"
+                                role="progressbar"
+                                aria-valuenow="55"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-label="Polyp detection rate"
+                            >
+                                <div class="go-progress__track">
+                                    <div class="go-progress__bar" style="width: 55%"></div>
+                                </div>
+                                <div class="go-progress__target" style="left: 40%" title="Target 40%"></div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="go-g3">
+                        <section class="go-card go-metric">
+                            <div class="go-metric__head">
+                                <div>
+                                    <h3 class="go-metric__title">Serrated polyp rate</h3>
+                                    <div class="go-metric__sub">All procedures</div>
+                                </div>
+                                <div class="go-metric__right">
+                                    <span class="go-metric__info" title="How this is calculated">
+                                        <span class="go-icon go-icon--info go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="go-metric__valrow">
+                                <span class="go-metric__value">12%</span>
+                            </div>
+                            <div
+                                class="go-progress go-progress--brand"
+                                role="progressbar"
+                                aria-valuenow="12"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-label="Serrated polyp rate"
+                            >
+                                <div class="go-progress__track">
+                                    <div class="go-progress__bar" style="width: 12%"></div>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="go-card go-metric">
+                            <div class="go-metric__head">
+                                <div>
+                                    <h3 class="go-metric__title">Advanced adenoma rate</h3>
+                                    <div class="go-metric__sub">All procedures</div>
+                                </div>
+                                <div class="go-metric__right">
+                                    <span class="go-metric__info" title="How this is calculated">
+                                        <span class="go-icon go-icon--info go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="go-metric__valrow">
+                                <span class="go-metric__value">8%</span>
+                            </div>
+                            <div
+                                class="go-progress go-progress--brand"
+                                role="progressbar"
+                                aria-valuenow="8"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-label="Advanced adenoma rate"
+                            >
+                                <div class="go-progress__track">
+                                    <div class="go-progress__bar" style="width: 8%"></div>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="go-card go-metric">
+                            <div class="go-metric__head">
+                                <div>
+                                    <h3 class="go-metric__title">Cancer detection rate</h3>
+                                    <div class="go-metric__sub">All procedures</div>
+                                </div>
+                                <div class="go-metric__right">
+                                    <span class="go-metric__info" title="How this is calculated">
+                                        <span class="go-icon go-icon--info go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="go-metric__valrow">
+                                <span class="go-metric__value">2%</span>
+                            </div>
+                            <div
+                                class="go-progress go-progress--brand"
+                                role="progressbar"
+                                aria-valuenow="2"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-label="Cancer detection rate"
+                            >
+                                <div class="go-progress__track">
+                                    <div class="go-progress__bar" style="width: 2%"></div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="go-section">
+                        <h2 class="go-section__title">Trend</h2>
+                        <span class="go-section__rule"></span>
+                    </div>
+                    <section class="go-card go-trend">
+                        <div class="go-trend__head">
+                            <div>
+                                <h3 class="go-card__title">ADR · FIT+ by month</h3>
+                                <div class="go-metric__sub">FIT+ procedures, last 6 months</div>
+                            </div>
+                            <span class="go-trend__legend">
+                                <span class="go-trend__dash"></span>
+                                Target 45%
+                            </span>
+                        </div>
+                        <div
+                            class="go-trend__plot"
+                            role="img"
+                            aria-label="ADR · FIT+ by month: Nov 41%, Dec 47%, Jan 44%, Feb 49%, Mar 42%, Apr 38%"
+                        >
+                            <div class="go-trend__area">
+                                <div class="go-trend__target" style="bottom: 75%"></div>
+                                <div class="go-trend__col">
+                                    <span class="go-trend__val" style="bottom: 68.33333333333333%">41%</span>
+                                    <div class="go-trend__bar is-below" style="height: 68.33333333333333%"></div>
+                                </div>
+                                <div class="go-trend__col">
+                                    <span class="go-trend__val" style="bottom: 78.33333333333333%">47%</span>
+                                    <div class="go-trend__bar" style="height: 78.33333333333333%"></div>
+                                </div>
+                                <div class="go-trend__col">
+                                    <span class="go-trend__val" style="bottom: 73.33333333333333%">44%</span>
+                                    <div class="go-trend__bar is-below" style="height: 73.33333333333333%"></div>
+                                </div>
+                                <div class="go-trend__col">
+                                    <span class="go-trend__val" style="bottom: 81.66666666666667%">49%</span>
+                                    <div class="go-trend__bar" style="height: 81.66666666666667%"></div>
+                                </div>
+                                <div class="go-trend__col">
+                                    <span class="go-trend__val" style="bottom: 70%">42%</span>
+                                    <div class="go-trend__bar is-below" style="height: 70%"></div>
+                                </div>
+                                <div class="go-trend__col">
+                                    <span class="go-trend__val is-last" style="bottom: 63.33333333333333%">38%</span>
+                                    <div
+                                        class="go-trend__bar is-below is-last"
+                                        style="height: 63.33333333333333%"
+                                    ></div>
+                                </div>
+                            </div>
+                            <div class="go-trend__labels" aria-hidden="true">
+                                <span>Nov</span>
+                                <span>Dec</span>
+                                <span>Jan</span>
+                                <span>Feb</span>
+                                <span>Mar</span>
+                                <span>Apr</span>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="go-section">
+                        <h2 class="go-section__title">Quality and AI accuracy</h2>
+                        <span class="go-section__rule"></span>
+                    </div>
+                    <div class="go-g3">
+                        <section class="go-card go-metric">
+                            <div class="go-metric__head">
+                                <div>
+                                    <h3 class="go-metric__title">Cecal intubation</h3>
+                                    <div class="go-metric__sub">Complete exams · target ≥ 90%</div>
+                                </div>
+                                <div class="go-metric__right">
+                                    <span class="go-badge go-badge--reco-done">
+                                        <span class="go-badge__dot"></span>
+                                        OK
+                                    </span>
+                                    <span class="go-metric__info" title="How this is calculated">
+                                        <span class="go-icon go-icon--info go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="go-metric__valrow">
+                                <span class="go-metric__value">95%</span>
+                            </div>
+                            <div
+                                class="go-progress go-progress--brand"
+                                role="progressbar"
+                                aria-valuenow="95"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-label="Cecal intubation"
+                            >
+                                <div class="go-progress__track">
+                                    <div class="go-progress__bar" style="width: 95%"></div>
+                                </div>
+                                <div class="go-progress__target" style="left: 90%" title="Target 90%"></div>
+                            </div>
+                        </section>
+                        <section class="go-card go-metric">
+                            <div class="go-metric__head">
+                                <div>
+                                    <h3 class="go-metric__title">Adequate preparation</h3>
+                                    <div class="go-metric__sub">Boston ≥ 7/9 · target ≥ 90%</div>
+                                </div>
+                                <div class="go-metric__right">
+                                    <span class="go-badge go-badge--reco-proposal">
+                                        <span class="go-badge__dot"></span>
+                                        Below target
+                                    </span>
+                                    <span class="go-metric__info" title="How this is calculated">
+                                        <span class="go-icon go-icon--info go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="go-metric__valrow">
+                                <span class="go-metric__value">88%</span>
+                            </div>
+                            <div
+                                class="go-progress go-progress--attention"
+                                role="progressbar"
+                                aria-valuenow="88"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-label="Adequate preparation"
+                            >
+                                <div class="go-progress__track">
+                                    <div class="go-progress__bar" style="width: 88%"></div>
+                                </div>
+                                <div class="go-progress__target" style="left: 90%" title="Target 90%"></div>
+                            </div>
+                        </section>
+                        <section class="go-card go-metric">
+                            <div class="go-metric__head">
+                                <div>
+                                    <h3 class="go-metric__title">Report vs pathology</h3>
+                                    <div class="go-metric__sub">Prediction matched histology</div>
+                                </div>
+                                <div class="go-metric__right">
+                                    <span class="go-metric__info" title="How this is calculated">
+                                        <span class="go-icon go-icon--info go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="go-metric__valrow">
+                                <span class="go-metric__value">78%</span>
+                            </div>
+                            <div
+                                class="go-progress go-progress--brand"
+                                role="progressbar"
+                                aria-valuenow="78"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-label="Report vs pathology"
+                            >
+                                <div class="go-progress__track">
+                                    <div class="go-progress__bar" style="width: 78%"></div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <script src="js/components.js" defer></script>
+        <script src="js/demo.js" defer></script>
+    </body>
+</html>

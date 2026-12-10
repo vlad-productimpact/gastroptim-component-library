@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Patient card · GastrOptim</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="stylesheet" href="css/tokens.css" />
+        <link rel="stylesheet" href="css/components.css" />
+        <link rel="stylesheet" href="css/screens.css" />
+    </head>
+    <body data-demo-actions>
+        <a class="go-skip" href="#main">Skip to content</a>
+        <div class="sc-screenbar">
+            <a href="index.html">← Component library</a>
+            <nav aria-label="Screens">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="patients.html">Patient list</a>
+                <a href="patient.html" aria-current="page">Patient card</a>
+                <a href="statistics.html">Statistics</a>
+            </nav>
+        </div>
+        <div class="go-app">
+            <aside class="go-side go-side--patient" data-theme="inverted">
+                <div class="go-side__over">Patient card</div>
+                <div class="go-side__patient">
+                    <span class="go-avatar go-avatar--m go-avatar--inverse" aria-label="Nicolas Cugnot" role="img">
+                        NC
+                    </span>
+                    <div>
+                        <div class="go-side__uname">Nicolas Cugnot</div>
+                        <div class="go-side__urole">23/04/1957</div>
+                    </div>
+                </div>
+                <div class="go-side__pstatus">
+                    <span class="go-badge go-badge--open">
+                        <span class="go-badge__dot" aria-hidden="true"></span>
+                        Open
+                    </span>
+                </div>
+                <nav class="go-nav" aria-label="Patient card">
+                    <a href="patient.html" class="go-nav__item is-on" aria-current="page">
+                        <span class="go-icon go-icon--info" aria-hidden="true"></span>
+                        General info
+                    </a>
+                    <a href="patient.html#progress" class="go-nav__item">
+                        <span class="go-icon go-icon--report" aria-hidden="true"></span>
+                        Report progress
+                    </a>
+                    <span class="go-nav__item is-disabled" aria-disabled="true" title="Not included in this excerpt">
+                        <span class="go-icon go-icon--clipboard" aria-hidden="true"></span>
+                        Recommendations
+                    </span>
+                    <a href="patient.html#files" class="go-nav__item">
+                        <span class="go-icon go-icon--file" aria-hidden="true"></span>
+                        Files
+                    </a>
+                </nav>
+                <a href="patients.html" class="go-nav__item go-side__out">
+                    <span class="go-icon go-icon--arrow-left" aria-hidden="true"></span>
+                    Patient list
+                </a>
+            </aside>
+            <main class="go-main" id="main">
+                <div class="go-wrap">
+                    <header class="go-pagehead">
+                        <h1>General info</h1>
+                        <button type="button" class="go-btn go-btn--secondary go-btn--m">
+                            <span class="go-icon go-icon--download" aria-hidden="true"></span>
+                            <span>Export PDF</span>
+                        </button>
+                    </header>
+                    <section class="go-card go-dl">
+                        <h3 class="go-card__title go-dl__head">Patient label</h3>
+                        <dl class="go-dl__grid">
+                            <div class="go-dl__item">
+                                <dt>Name</dt>
+                                <dd>Nicolas</dd>
+                            </div>
+                            <div class="go-dl__item">
+                                <dt>Surname</dt>
+                                <dd>Cugnot</dd>
+                            </div>
+                            <div class="go-dl__item">
+                                <dt>Date of birth</dt>
+                                <!-- prettier-ignore -->
+                                <dd>23/04/1957<span class="go-dl__meta">67 y.o.</span></dd>
+                            </div>
+                            <div class="go-dl__item">
+                                <dt>Date of examination</dt>
+                                <dd>07/04/2025</dd>
+                            </div>
+                        </dl>
+                    </section>
+                    <div id="progress">
+                        <section class="go-card go-rp">
+                            <div class="go-rp__head">
+                                <h3 class="go-card__title">Report progress</h3>
+                                <span class="go-rp__count">Step 2 of 5</span>
+                            </div>
+                            <ol class="go-rp__steps">
+                                <li class="go-rp__step is-done">
+                                    <span class="go-rp__bar"></span>
+                                    <div class="go-rp__row">
+                                        <span class="go-rp__num">
+                                            <span class="go-icon go-icon--check go-icon--14" aria-hidden="true"></span>
+                                        </span>
+                                        <div>
+                                            <div class="go-rp__title">Patient label</div>
+                                            <div class="go-rp__desc">Added 07/04/2025</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="go-rp__step is-current">
+                                    <span class="go-rp__bar"></span>
+                                    <div class="go-rp__row">
+                                        <span class="go-rp__num">2</span>
+                                        <div>
+                                            <div class="go-rp__title">Medical report</div>
+                                            <div class="go-rp__desc">Dictate on mobile after the procedure</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="go-rp__step is-optional">
+                                    <span class="go-rp__bar"></span>
+                                    <div class="go-rp__row">
+                                        <span class="go-rp__num">3</span>
+                                        <div>
+                                            <div class="go-rp__title">Anapath · if needed</div>
+                                            <div class="go-rp__desc">Upload when results arrive</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="go-rp__step is-todo">
+                                    <span class="go-rp__bar"></span>
+                                    <div class="go-rp__row">
+                                        <span class="go-rp__num">4</span>
+                                        <div>
+                                            <div class="go-rp__title">Recommendation</div>
+                                            <div class="go-rp__desc">AI suggestion, validated by the doctor</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="go-rp__step is-todo">
+                                    <span class="go-rp__bar"></span>
+                                    <div class="go-rp__row">
+                                        <span class="go-rp__num">5</span>
+                                        <div>
+                                            <div class="go-rp__title">Shared with patient</div>
+                                            <div class="go-rp__desc">Directly or via the secretary</div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ol>
+                        </section>
+                    </div>
+                    <div class="go-alert go-alert--ai" style="align-items: center; padding: 16px 24px">
+                        <span class="go-alert__icon" style="width: 44px; height: 44px">
+                            <span class="go-icon go-icon--microphone" aria-hidden="true"></span>
+                        </span>
+                        <div class="go-alert__text">
+                            <div class="go-alert__title" style="font-size: 16px">
+                                Next step: dictate the medical report
+                            </div>
+                            <div class="go-alert__body" style="font-size: 14px">
+                                Open GastrOptim on your phone right after the procedure. AI checks the report against
+                                the guidelines.
+                            </div>
+                        </div>
+                        <button type="button" class="go-btn go-btn--primary go-btn--m">
+                            <span>How it works</span>
+                        </button>
+                    </div>
+                    <div class="go-g21">
+                        <section class="go-card">
+                            <div class="go-dl__head">
+                                <h3 class="go-card__title">Examination</h3>
+                            </div>
+                            <div class="go-form">
+                                <div class="go-field">
+                                    <label class="go-field__label" for=":Rpm:">Procedure</label>
+                                    <div class="go-input go-select">
+                                        <select id=":Rpm:">
+                                            <option value="Screening colonoscopy">Screening colonoscopy</option>
+                                            <option value="FIT+ colonoscopy">FIT+ colonoscopy</option>
+                                            <option value="Surveillance colonoscopy">Surveillance colonoscopy</option>
+                                            <option value="Gastroscopy">Gastroscopy</option>
+                                        </select>
+                                        <span
+                                            class="go-icon go-icon--chevron-down go-icon--18"
+                                            aria-hidden="true"
+                                        ></span>
+                                    </div>
+                                </div>
+                                <div class="go-field">
+                                    <label class="go-field__label" for=":R19m:">Indication</label>
+                                    <div class="go-input go-select">
+                                        <select id=":R19m:">
+                                            <option value="Average risk screening">Average risk screening</option>
+                                            <option value="Positive FIT">Positive FIT</option>
+                                            <option value="Family history">Family history</option>
+                                        </select>
+                                        <span
+                                            class="go-icon go-icon--chevron-down go-icon--18"
+                                            aria-hidden="true"
+                                        ></span>
+                                    </div>
+                                </div>
+                                <div class="go-field">
+                                    <label class="go-field__label" for=":R1pm:">Referring doctor</label>
+                                    <div class="go-input">
+                                        <span class="go-icon go-icon--search go-icon--18" aria-hidden="true"></span>
+                                        <input id=":R1pm:" value="Dr. Lefèvre" />
+                                    </div>
+                                </div>
+                                <div class="go-field">
+                                    <label class="go-field__label" for=":R29m:">Patient email</label>
+                                    <div class="go-input">
+                                        <input id=":R29m:" aria-describedby=":R29m:-h" placeholder="name@example.com" />
+                                    </div>
+                                    <div class="go-field__helper" id=":R29m:-h">Used to share the report</div>
+                                </div>
+                                <div class="go-form__foot">
+                                    <label class="go-toggle">
+                                        <input type="checkbox" role="switch" checked="" />
+                                        <span class="go-toggle__track" aria-hidden="true">
+                                            <span class="go-toggle__thumb"></span>
+                                        </span>
+                                        <span class="go-choice__label">Notify me when anapath arrives</span>
+                                    </label>
+                                    <button type="button" class="go-btn go-btn--primary go-btn--m">
+                                        <span class="go-icon go-icon--check" aria-hidden="true"></span>
+                                        <span>Save</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="go-card go-files" id="files">
+                            <div class="go-dl__head" style="border-bottom: 0">
+                                <h3 class="go-card__title">Files</h3>
+                            </div>
+                            <div class="go-file">
+                                <span class="go-file__icon">
+                                    <span class="go-icon go-icon--file go-icon--18" aria-hidden="true"></span>
+                                </span>
+                                <div>
+                                    <div class="go-file__name">Patient label scan</div>
+                                    <div class="go-file__meta">JPG · 07/04/2025</div>
+                                </div>
+                                <button
+                                    type="button"
+                                    aria-label="Download Patient label scan"
+                                    title="Download Patient label scan"
+                                    class="go-ibtn go-ibtn--ghost go-ibtn--square go-ibtn--s"
+                                >
+                                    <span class="go-icon go-icon--download go-icon--16" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                            <div class="go-file">
+                                <span class="go-file__icon">
+                                    <span class="go-icon go-icon--file go-icon--18" aria-hidden="true"></span>
+                                </span>
+                                <div>
+                                    <div class="go-file__name">Consent form</div>
+                                    <div class="go-file__meta">PDF · 07/04/2025</div>
+                                </div>
+                                <button
+                                    type="button"
+                                    aria-label="Download Consent form"
+                                    title="Download Consent form"
+                                    class="go-ibtn go-ibtn--ghost go-ibtn--square go-ibtn--s"
+                                >
+                                    <span class="go-icon go-icon--download go-icon--16" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                            <div class="go-file">
+                                <span class="go-file__icon">
+                                    <span class="go-icon go-icon--file go-icon--18" aria-hidden="true"></span>
+                                </span>
+                                <div>
+                                    <div class="go-file__name">Previous report 2021</div>
+                                    <div class="go-file__meta">PDF · 12/03/2021</div>
+                                </div>
+                                <button
+                                    type="button"
+                                    aria-label="Download Previous report 2021"
+                                    title="Download Previous report 2021"
+                                    class="go-ibtn go-ibtn--ghost go-ibtn--square go-ibtn--s"
+                                >
+                                    <span class="go-icon go-icon--download go-icon--16" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <script src="js/components.js" defer></script>
+        <script src="js/demo.js" defer></script>
+    </body>
+</html>

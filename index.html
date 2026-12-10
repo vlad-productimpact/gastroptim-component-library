@@ -1,0 +1,1629 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>GastrOptim · Coded component library</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="stylesheet" href="css/tokens.css" />
+        <link rel="stylesheet" href="css/components.css" />
+        <link rel="stylesheet" href="css/showcase.css" />
+    </head>
+    <body>
+        <a class="sc-skip" href="#main">Skip to content</a>
+        <header class="sc-top">
+            <div class="sc-wrap">
+                <a class="sc-brand" href="index.html">
+                    <img src="img/mark.png" alt="" width="26" height="26" />
+                    GastrOptim
+                </a>
+                <nav class="sc-links" aria-label="Sections">
+                    <a href="#tokens">Tokens</a>
+                    <a href="#components">Components</a>
+                    <a href="#screens">Screens</a>
+                    <a href="#a11y">Accessibility</a>
+                </nav>
+            </div>
+        </header>
+        <main id="main">
+            <section class="sc-intro">
+                <div class="sc-wrap">
+                    <p class="sc-over">Case excerpt · Coded component library</p>
+                    <h1>GastrOptim design system, in plain HTML and CSS</h1>
+                    <p class="sc-lead">
+                        GastrOptim is a reporting product for gastroenterologists: a mobile app for dictation and a web
+                        platform for patients, reports and quality statistics, live in private practices in France. This
+                        is an excerpt of its design system as a coded library: the tokens, core components with their
+                        states, and four screens of the web platform built from them.
+                    </p>
+                    <ul class="sc-facts">
+                        <li>Plain HTML and CSS</li>
+                        <li>Tokens as CSS custom properties</li>
+                        <li>No framework, no build step</li>
+                        <li>Keyboard and contrast checks</li>
+                    </ul>
+                </div>
+            </section>
+            <section class="sc-sec sc-sec--tint" id="tokens" aria-labelledby="t-h">
+                <div class="sc-wrap">
+                    <h2 id="t-h">Design tokens</h2>
+                    <p class="sc-sec__lead">
+                        Based on the supplied Figma design system. Components only read the mapped layer, so the same
+                        markup renders in both themes.
+                    </p>
+                    <div class="sc-tokens">
+                        <div style="display: grid; gap: 12px">
+                            <ol class="sc-layers">
+                                <li>
+                                    <strong>Root</strong>
+                                    Raw palette, 100–800
+                                    <code>--turquoise-500</code>
+                                </li>
+                                <li>
+                                    <strong>Theme</strong>
+                                    A role for each palette
+                                    <code>--primary-default</code>
+                                </li>
+                                <li>
+                                    <strong>Mapped</strong>
+                                    Surface, text, icon, border
+                                    <code>--surface-action</code>
+                                </li>
+                            </ol>
+                            <pre class="sc-pre"><span class="c">/* tokens.css · excerpt */</span>
+<span class="k">--surface-page</span>: var(<span class="s">--neutral-50</span>);
+<span class="k">--text-headings</span>: var(<span class="s">--primary-800</span>);
+<span class="k">--surface-action</span>: var(<span class="s">--primary-600</span>);
+
+<span class="k">[data-theme="inverted"]</span> {
+    <span class="k">--surface-page</span>: var(<span class="s">--primary-800</span>);
+    <span class="k">--text-headings</span>: var(<span class="s">--neutral-white</span>);
+}</pre>
+                        </div>
+                        <div class="sc-theme" id="theme-demo">
+                            <div class="sc-theme__bar">
+                                <strong>Same markup, two themes</strong>
+                                <label class="go-toggle">
+                                    <input type="checkbox" role="switch" id="theme-switch" />
+                                    <span class="go-toggle__track" aria-hidden="true">
+                                        <span class="go-toggle__thumb"></span>
+                                    </span>
+                                    <span class="go-choice__label">Inverted</span>
+                                </label>
+                            </div>
+                            <div class="sc-sw" aria-hidden="true">
+                                <span style="background: var(--surface-page)" title="surface-page"></span>
+                                <span style="background: var(--surface-primary)" title="surface-primary"></span>
+                                <span style="background: var(--surface-brand)" title="surface-brand"></span>
+                                <span style="background: var(--text-headings)" title="text-headings"></span>
+                                <span style="background: var(--surface-action)" title="surface-action"></span>
+                                <span style="background: var(--surface-ai-action)" title="surface-ai-action"></span>
+                            </div>
+                            <section class="go-card go-metric go-metric--hero">
+                                <div class="go-metric__head">
+                                    <div>
+                                        <h3 class="go-metric__title">Adenoma detection rate</h3>
+                                    </div>
+                                    <div class="go-metric__right">
+                                        <span class="go-badge go-badge--on-dark">
+                                            <span class="go-badge__dot"></span>
+                                            Above target
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="go-metric__valrow">
+                                    <span class="go-metric__value">42%</span>
+                                    <span class="go-metric__delta">+4 pts vs March</span>
+                                </div>
+                                <div
+                                    class="go-progress go-progress--brand"
+                                    role="progressbar"
+                                    aria-valuenow="42"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    aria-label="Adenoma detection rate"
+                                >
+                                    <div class="go-progress__track">
+                                        <div class="go-progress__bar" style="width: 42%"></div>
+                                    </div>
+                                    <div class="go-progress__target" style="left: 25%" title="Target 25%"></div>
+                                </div>
+                                <div class="go-metric__sub">Screening colonoscopies · target ≥ 25%</div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="sc-sec" id="components" aria-labelledby="c-h">
+                <div class="sc-wrap">
+                    <h2 id="c-h">Components</h2>
+                    <p class="sc-sec__lead">
+                        A selection of the library, each with its states, usage notes and markup.
+                    </p>
+                    <ul class="sc-index">
+                        <li>
+                            <a href="#buttons">Button</a>
+                        </li>
+                        <li>
+                            <a href="#status">Status badge</a>
+                        </li>
+                        <li>
+                            <a href="#forms">Forms</a>
+                        </li>
+                        <li>
+                            <a href="#filters">Search and filters</a>
+                        </li>
+                        <li>
+                            <a href="#alerts">Alert</a>
+                        </li>
+                        <li>
+                            <a href="#cards">Cards</a>
+                        </li>
+                        <li>
+                            <a href="#table">Table</a>
+                        </li>
+                        <li>
+                            <a href="#progress">Report progress</a>
+                        </li>
+                        <li>
+                            <a href="#navigation">Navigation</a>
+                        </li>
+                    </ul>
+                    <section class="sc-comp" id="buttons" aria-labelledby="buttons-h">
+                        <div class="sc-comp__head">
+                            <h3 id="buttons-h">Button</h3>
+                            <p>Teal confirms, orange is voice and AI.</p>
+                        </div>
+                        <div class="sc-demo">
+                            <div class="sc-row">
+                                <button type="button" class="go-btn go-btn--primary go-btn--l">
+                                    <span class="go-icon go-icon--check" aria-hidden="true"></span>
+                                    <span>Save report</span>
+                                </button>
+                                <button type="button" class="go-btn go-btn--primary go-btn--l is-hover">
+                                    <span>Hover</span>
+                                </button>
+                                <button type="button" class="go-btn go-btn--primary go-btn--l is-focus">
+                                    <span>Focus</span>
+                                </button>
+                                <button type="button" disabled="" class="go-btn go-btn--primary go-btn--l">
+                                    <span>Disabled</span>
+                                </button>
+                            </div>
+                            <div class="sc-row">
+                                <button type="button" class="go-btn go-btn--ai go-btn--l">
+                                    <span class="go-icon go-icon--microphone" aria-hidden="true"></span>
+                                    <span>Dictate</span>
+                                </button>
+                                <button type="button" class="go-btn go-btn--secondary go-btn--l">
+                                    <span>Edit</span>
+                                </button>
+                                <button type="button" class="go-btn go-btn--ghost go-btn--l">
+                                    <span>View all</span>
+                                    <span class="go-icon go-icon--arrow-right" aria-hidden="true"></span>
+                                </button>
+                                <button type="button" class="go-btn go-btn--destructive go-btn--l">
+                                    <span>Delete</span>
+                                </button>
+                                <button type="button" class="go-btn go-btn--secondary go-btn--s">
+                                    <span class="go-icon go-icon--download go-icon--16" aria-hidden="true"></span>
+                                    <span>PDF</span>
+                                </button>
+                            </div>
+                        </div>
+                        <dl class="sc-notes">
+                            <div>
+                                <dt>When to use</dt>
+                                <dd>One primary action per screen; outline next to it; ghost for inline links.</dd>
+                            </div>
+                            <div>
+                                <dt>Variants</dt>
+                                <dd>Primary, AI, secondary, ghost, destructive · L 48, M 40, S 32.</dd>
+                            </div>
+                            <div>
+                                <dt>Accessibility</dt>
+                                <!-- prettier-ignore -->
+                                <dd>32–48px button sizes, visible keyboard focus, native <code>disabled</code>.</dd>
+                            </div>
+                        </dl>
+                        <details class="sc-code">
+                            <summary>HTML</summary>
+                            <pre class="sc-pre">
+&lt;div class=&quot;sc-row&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;go-btn go-btn--primary go-btn--l&quot;&gt;
+        &lt;span class=&quot;go-icon go-icon--check&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span&gt;Save report&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;go-btn go-btn--primary go-btn--l is-hover&quot;&gt;
+        &lt;span&gt;Hover&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;go-btn go-btn--primary go-btn--l is-focus&quot;&gt;
+        &lt;span&gt;Focus&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; disabled=&quot;&quot; class=&quot;go-btn go-btn--primary go-btn--l&quot;&gt;
+        &lt;span&gt;Disabled&lt;/span&gt;
+    &lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;sc-row&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;go-btn go-btn--ai go-btn--l&quot;&gt;
+        &lt;span class=&quot;go-icon go-icon--microphone&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span&gt;Dictate&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;go-btn go-btn--secondary go-btn--l&quot;&gt;
+        &lt;span&gt;Edit&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;go-btn go-btn--ghost go-btn--l&quot;&gt;
+        &lt;span&gt;View all&lt;/span&gt;
+        &lt;span class=&quot;go-icon go-icon--arrow-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;go-btn go-btn--destructive go-btn--l&quot;&gt;
+        &lt;span&gt;Delete&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;go-btn go-btn--secondary go-btn--s&quot;&gt;
+        &lt;span class=&quot;go-icon go-icon--download go-icon--16&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span&gt;PDF&lt;/span&gt;
+    &lt;/button&gt;
+&lt;/div&gt;</pre>
+                        </details>
+                    </section>
+                    <section class="sc-comp" id="status" aria-labelledby="status-h">
+                        <div class="sc-comp__head">
+                            <h3 id="status-h">Status badge</h3>
+                            <p>The patient workflow, from the client process.</p>
+                        </div>
+                        <div class="sc-demo">
+                            <div class="sc-row">
+                                <span class="go-badge go-badge--open">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Open
+                                </span>
+                                <span class="go-badge go-badge--minutes-done">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Minutes done
+                                </span>
+                                <span class="go-badge go-badge--waiting-anapath">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Waiting anapath
+                                </span>
+                                <span class="go-badge go-badge--reco-proposal">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Reco proposal
+                                </span>
+                                <span class="go-badge go-badge--reco-done">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Reco done
+                                </span>
+                            </div>
+                        </div>
+                        <dl class="sc-notes">
+                            <div>
+                                <dt>When to use</dt>
+                                <dd>Next to a patient everywhere: lists, cards, the patient sidebar.</dd>
+                            </div>
+                            <div>
+                                <dt>Variants</dt>
+                                <dd>Open, Minutes done, Waiting anapath, Reco proposal, Reco done.</dd>
+                            </div>
+                            <div>
+                                <dt>Accessibility</dt>
+                                <dd>A dot and a word, never colour alone.</dd>
+                            </div>
+                        </dl>
+                        <details class="sc-code">
+                            <summary>HTML</summary>
+                            <pre class="sc-pre">
+&lt;div class=&quot;sc-row&quot;&gt;
+    &lt;span class=&quot;go-badge go-badge--open&quot;&gt;
+        &lt;span class=&quot;go-badge__dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        Open
+    &lt;/span&gt;
+    &lt;span class=&quot;go-badge go-badge--minutes-done&quot;&gt;
+        &lt;span class=&quot;go-badge__dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        Minutes done
+    &lt;/span&gt;
+    &lt;span class=&quot;go-badge go-badge--waiting-anapath&quot;&gt;
+        &lt;span class=&quot;go-badge__dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        Waiting anapath
+    &lt;/span&gt;
+    &lt;span class=&quot;go-badge go-badge--reco-proposal&quot;&gt;
+        &lt;span class=&quot;go-badge__dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        Reco proposal
+    &lt;/span&gt;
+    &lt;span class=&quot;go-badge go-badge--reco-done&quot;&gt;
+        &lt;span class=&quot;go-badge__dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        Reco done
+    &lt;/span&gt;
+&lt;/div&gt;</pre>
+                        </details>
+                    </section>
+                    <section class="sc-comp" id="forms" aria-labelledby="forms-h">
+                        <div class="sc-comp__head">
+                            <h3 id="forms-h">Form controls</h3>
+                            <p>Fields are pre-filled from the label scan and stay editable.</p>
+                        </div>
+                        <div class="sc-demo">
+                            <div class="sc-form">
+                                <div class="go-field">
+                                    <label class="go-field__label" for=":R1:">Date of birth</label>
+                                    <div class="go-input">
+                                        <input id=":R1:" aria-describedby=":R1:-h" value="23/04/1957" />
+                                    </div>
+                                    <div class="go-field__helper" id=":R1:-h">Taken from the patient label</div>
+                                </div>
+                                <div class="go-field go-field--error">
+                                    <label class="go-field__label" for=":R2:">Date of birth</label>
+                                    <div class="go-input">
+                                        <input
+                                            id=":R2:"
+                                            aria-invalid="true"
+                                            aria-describedby=":R2:-h"
+                                            value="31/02/1957"
+                                        />
+                                    </div>
+                                    <div class="go-field__helper" id=":R2:-h" role="alert">Enter a valid date</div>
+                                </div>
+                                <div class="go-field">
+                                    <label class="go-field__label" for=":R3:">Procedure</label>
+                                    <div class="go-input go-select">
+                                        <select id=":R3:">
+                                            <option value="Screening colonoscopy">Screening colonoscopy</option>
+                                            <option value="Gastroscopy">Gastroscopy</option>
+                                        </select>
+                                        <span
+                                            class="go-icon go-icon--chevron-down go-icon--18"
+                                            aria-hidden="true"
+                                        ></span>
+                                    </div>
+                                </div>
+                                <div class="go-field go-field--disabled">
+                                    <label class="go-field__label" for=":R4:">Patient ID</label>
+                                    <div class="go-input">
+                                        <input id=":R4:" disabled="" value="GO-20481" />
+                                    </div>
+                                </div>
+                                <div class="sc-col">
+                                    <label class="go-choice go-choice--checkbox">
+                                        <input type="checkbox" checked="" />
+                                        <span class="go-choice__box" aria-hidden="true">
+                                            <span class="go-icon go-icon--check go-icon--14" aria-hidden="true"></span>
+                                        </span>
+                                        <span class="go-choice__label">Medical report</span>
+                                    </label>
+                                    <label class="go-choice go-choice--checkbox">
+                                        <input type="checkbox" />
+                                        <span class="go-choice__box" aria-hidden="true">
+                                            <span class="go-icon go-icon--check go-icon--14" aria-hidden="true"></span>
+                                        </span>
+                                        <span class="go-choice__label">Anapath</span>
+                                    </label>
+                                </div>
+                                <div class="sc-col">
+                                    <label class="go-choice go-choice--radio">
+                                        <input type="radio" name="r" checked="" />
+                                        <span class="go-choice__box" aria-hidden="true"></span>
+                                        <span class="go-choice__label">In 3 years</span>
+                                    </label>
+                                    <label class="go-choice go-choice--radio">
+                                        <input type="radio" name="r" />
+                                        <span class="go-choice__box" aria-hidden="true"></span>
+                                        <span class="go-choice__label">In 5 years</span>
+                                    </label>
+                                </div>
+                                <div class="sc-col">
+                                    <label class="go-toggle">
+                                        <input type="checkbox" role="switch" checked="" />
+                                        <span class="go-toggle__track" aria-hidden="true">
+                                            <span class="go-toggle__thumb"></span>
+                                        </span>
+                                        <span class="go-choice__label">Notify me</span>
+                                    </label>
+                                    <label class="go-toggle">
+                                        <input type="checkbox" role="switch" />
+                                        <span class="go-toggle__track" aria-hidden="true">
+                                            <span class="go-toggle__thumb"></span>
+                                        </span>
+                                        <span class="go-choice__label">Weekly summary</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <dl class="sc-notes">
+                            <div>
+                                <dt>When to use</dt>
+                                <dd>Patient data, examination details, settings.</dd>
+                            </div>
+                            <div>
+                                <dt>Variants</dt>
+                                <dd>Input, select, checkbox, radio, toggle · default, error, disabled.</dd>
+                            </div>
+                            <div>
+                                <dt>Accessibility</dt>
+                                <!-- prettier-ignore -->
+                                <dd>Visible labels; error messages linked with <code>aria-describedby</code>.</dd>
+                            </div>
+                        </dl>
+                        <details class="sc-code">
+                            <summary>HTML</summary>
+                            <pre class="sc-pre">
+&lt;div class=&quot;sc-form&quot;&gt;
+    &lt;div class=&quot;go-field&quot;&gt;
+        &lt;label class=&quot;go-field__label&quot; for=&quot;:R1:&quot;&gt;Date of birth&lt;/label&gt;
+        &lt;div class=&quot;go-input&quot;&gt;
+            &lt;input id=&quot;:R1:&quot; aria-describedby=&quot;:R1:-h&quot; value=&quot;23/04/1957&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;go-field__helper&quot; id=&quot;:R1:-h&quot;&gt;Taken from the patient label&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;go-field go-field--error&quot;&gt;
+        &lt;label class=&quot;go-field__label&quot; for=&quot;:R2:&quot;&gt;Date of birth&lt;/label&gt;
+        &lt;div class=&quot;go-input&quot;&gt;
+            &lt;input id=&quot;:R2:&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;:R2:-h&quot; value=&quot;31/02/1957&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;go-field__helper&quot; id=&quot;:R2:-h&quot; role=&quot;alert&quot;&gt;Enter a valid date&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;go-field&quot;&gt;
+        &lt;label class=&quot;go-field__label&quot; for=&quot;:R3:&quot;&gt;Procedure&lt;/label&gt;
+        &lt;div class=&quot;go-input go-select&quot;&gt;
+            &lt;select id=&quot;:R3:&quot;&gt;
+                &lt;option value=&quot;Screening colonoscopy&quot;&gt;Screening colonoscopy&lt;/option&gt;
+                &lt;option value=&quot;Gastroscopy&quot;&gt;Gastroscopy&lt;/option&gt;
+            &lt;/select&gt;
+            &lt;span class=&quot;go-icon go-icon--chevron-down go-icon--18&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;go-field go-field--disabled&quot;&gt;
+        &lt;label class=&quot;go-field__label&quot; for=&quot;:R4:&quot;&gt;Patient ID&lt;/label&gt;
+        &lt;div class=&quot;go-input&quot;&gt;
+            &lt;input id=&quot;:R4:&quot; disabled=&quot;&quot; value=&quot;GO-20481&quot;&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;sc-col&quot;&gt;
+        &lt;label class=&quot;go-choice go-choice--checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; checked=&quot;&quot;&gt;
+            &lt;span class=&quot;go-choice__box&quot; aria-hidden=&quot;true&quot;&gt;
+                &lt;span class=&quot;go-icon go-icon--check go-icon--14&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;span class=&quot;go-choice__label&quot;&gt;Medical report&lt;/span&gt;
+        &lt;/label&gt;
+        &lt;label class=&quot;go-choice go-choice--checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot;&gt;
+            &lt;span class=&quot;go-choice__box&quot; aria-hidden=&quot;true&quot;&gt;
+                &lt;span class=&quot;go-icon go-icon--check go-icon--14&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;span class=&quot;go-choice__label&quot;&gt;Anapath&lt;/span&gt;
+        &lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;sc-col&quot;&gt;
+        &lt;label class=&quot;go-choice go-choice--radio&quot;&gt;
+            &lt;input type=&quot;radio&quot; name=&quot;r&quot; checked=&quot;&quot;&gt;
+            &lt;span class=&quot;go-choice__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+            &lt;span class=&quot;go-choice__label&quot;&gt;In 3 years&lt;/span&gt;
+        &lt;/label&gt;
+        &lt;label class=&quot;go-choice go-choice--radio&quot;&gt;
+            &lt;input type=&quot;radio&quot; name=&quot;r&quot;&gt;
+            &lt;span class=&quot;go-choice__box&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+            &lt;span class=&quot;go-choice__label&quot;&gt;In 5 years&lt;/span&gt;
+        &lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;sc-col&quot;&gt;
+        &lt;label class=&quot;go-toggle&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; role=&quot;switch&quot; checked=&quot;&quot;&gt;
+            &lt;span class=&quot;go-toggle__track&quot; aria-hidden=&quot;true&quot;&gt;
+                &lt;span class=&quot;go-toggle__thumb&quot;&gt;&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;span class=&quot;go-choice__label&quot;&gt;Notify me&lt;/span&gt;
+        &lt;/label&gt;
+        &lt;label class=&quot;go-toggle&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; role=&quot;switch&quot;&gt;
+            &lt;span class=&quot;go-toggle__track&quot; aria-hidden=&quot;true&quot;&gt;
+                &lt;span class=&quot;go-toggle__thumb&quot;&gt;&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;span class=&quot;go-choice__label&quot;&gt;Weekly summary&lt;/span&gt;
+        &lt;/label&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre>
+                        </details>
+                    </section>
+                    <section class="sc-comp" id="filters" aria-labelledby="filters-h">
+                        <div class="sc-comp__head">
+                            <h3 id="filters-h">Search and filters</h3>
+                            <p>Find a patient by name, date or status.</p>
+                        </div>
+                        <div class="sc-demo">
+                            <div class="sc-stack">
+                                <div class="go-input go-search">
+                                    <span class="go-icon go-icon--search go-icon--18" aria-hidden="true"></span>
+                                    <input
+                                        type="search"
+                                        aria-label="Search"
+                                        placeholder="Search by name, date or status"
+                                    />
+                                </div>
+                                <div class="sc-row" data-chip-group>
+                                    <button type="button" aria-pressed="true" class="go-chip is-on">
+                                        All
+                                        <span class="go-chip__count">24</span>
+                                    </button>
+                                    <button type="button" aria-pressed="false" class="go-chip">
+                                        Minutes done
+                                        <span class="go-chip__count">5</span>
+                                    </button>
+                                    <button type="button" aria-pressed="false" class="go-chip">
+                                        Waiting anapath
+                                        <span class="go-chip__count">3</span>
+                                    </button>
+                                </div>
+                                <div class="sc-row">
+                                    <div class="go-seg" role="radiogroup" aria-label="Period">
+                                        <button
+                                            type="button"
+                                            role="radio"
+                                            aria-checked="true"
+                                            class="go-seg__item is-on"
+                                        >
+                                            This week
+                                        </button>
+                                        <button type="button" role="radio" aria-checked="false" class="go-seg__item">
+                                            Last 30 days
+                                        </button>
+                                        <button type="button" role="radio" aria-checked="false" class="go-seg__item">
+                                            Custom
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="go-tabs" role="tablist" aria-label="Sample patient sections">
+                                    <button
+                                        type="button"
+                                        id="demo-tab-general"
+                                        role="tab"
+                                        aria-controls="demo-panel-general"
+                                        aria-selected="true"
+                                        class="go-tab is-on"
+                                    >
+                                        General info
+                                    </button>
+                                    <button
+                                        type="button"
+                                        id="demo-tab-report"
+                                        role="tab"
+                                        aria-controls="demo-panel-report"
+                                        aria-selected="false"
+                                        class="go-tab"
+                                    >
+                                        Medical report
+                                    </button>
+                                    <button
+                                        type="button"
+                                        id="demo-tab-files"
+                                        role="tab"
+                                        aria-controls="demo-panel-files"
+                                        aria-selected="false"
+                                        class="go-tab"
+                                    >
+                                        Files
+                                        <span class="go-tab__count">3</span>
+                                    </button>
+                                </div>
+                                <div
+                                    class="go-tabpanel"
+                                    id="demo-panel-general"
+                                    role="tabpanel"
+                                    aria-labelledby="demo-tab-general"
+                                    tabindex="0"
+                                >
+                                    <p>Sample patient: Nicolas Cugnot. Examination: 7 April 2025.</p>
+                                </div>
+                                <div
+                                    class="go-tabpanel"
+                                    id="demo-panel-report"
+                                    role="tabpanel"
+                                    aria-labelledby="demo-tab-report"
+                                    tabindex="0"
+                                >
+                                    <p>
+                                        Sample report: awaiting dictation. This excerpt does not create medical reports.
+                                    </p>
+                                </div>
+                                <div
+                                    class="go-tabpanel"
+                                    id="demo-panel-files"
+                                    role="tabpanel"
+                                    aria-labelledby="demo-tab-files"
+                                    tabindex="0"
+                                >
+                                    <p>Sample files: patient label scan, consent form and previous report.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <dl class="sc-notes">
+                            <div>
+                                <dt>When to use</dt>
+                                <dd>Patient list and statistics.</dd>
+                            </div>
+                            <div>
+                                <dt>Variants</dt>
+                                <dd>Search, filter chip with count, segmented period, tabs.</dd>
+                            </div>
+                            <div>
+                                <dt>Accessibility</dt>
+                                <!-- prettier-ignore -->
+                                <dd>Chips are toggle buttons with <code>aria-pressed</code>; tabs use <code>role="tab"</code>.</dd>
+                            </div>
+                        </dl>
+                        <details class="sc-code">
+                            <summary>HTML</summary>
+                            <pre class="sc-pre">
+&lt;div class=&quot;sc-stack&quot;&gt;
+    &lt;div class=&quot;go-input go-search&quot;&gt;
+        &lt;span class=&quot;go-icon go-icon--search go-icon--18&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;input type=&quot;search&quot; aria-label=&quot;Search&quot; placeholder=&quot;Search by name, date or status&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;sc-row&quot; data-chip-group=&quot;&quot;&gt;
+        &lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot; class=&quot;go-chip is-on&quot;&gt;
+            All
+            &lt;span class=&quot;go-chip__count&quot;&gt;24&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; class=&quot;go-chip&quot;&gt;
+            Minutes done
+            &lt;span class=&quot;go-chip__count&quot;&gt;5&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; class=&quot;go-chip&quot;&gt;
+            Waiting anapath
+            &lt;span class=&quot;go-chip__count&quot;&gt;3&lt;/span&gt;
+        &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;sc-row&quot;&gt;
+        &lt;div class=&quot;go-seg&quot; role=&quot;radiogroup&quot; aria-label=&quot;Period&quot;&gt;
+            &lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;true&quot; class=&quot;go-seg__item is-on&quot;&gt;
+                This week
+            &lt;/button&gt;
+            &lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; class=&quot;go-seg__item&quot;&gt;
+                Last 30 days
+            &lt;/button&gt;
+            &lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; class=&quot;go-seg__item&quot;&gt;
+                Custom
+            &lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;go-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Sample patient sections&quot;&gt;
+        &lt;button type=&quot;button&quot; id=&quot;demo-tab-general&quot; role=&quot;tab&quot; aria-controls=&quot;demo-panel-general&quot; aria-selected=&quot;true&quot; class=&quot;go-tab is-on&quot;&gt;
+            General info
+        &lt;/button&gt;
+        &lt;button type=&quot;button&quot; id=&quot;demo-tab-report&quot; role=&quot;tab&quot; aria-controls=&quot;demo-panel-report&quot; aria-selected=&quot;false&quot; class=&quot;go-tab&quot;&gt;
+            Medical report
+        &lt;/button&gt;
+        &lt;button type=&quot;button&quot; id=&quot;demo-tab-files&quot; role=&quot;tab&quot; aria-controls=&quot;demo-panel-files&quot; aria-selected=&quot;false&quot; class=&quot;go-tab&quot;&gt;
+            Files
+            &lt;span class=&quot;go-tab__count&quot;&gt;3&lt;/span&gt;
+        &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;go-tabpanel&quot; id=&quot;demo-panel-general&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;demo-tab-general&quot; tabindex=&quot;0&quot;&gt;
+        &lt;p&gt;Sample patient: Nicolas Cugnot. Examination: 7 April 2025.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;go-tabpanel&quot; id=&quot;demo-panel-report&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;demo-tab-report&quot; tabindex=&quot;0&quot;&gt;
+        &lt;p&gt;
+            Sample report: awaiting dictation. This excerpt does not create medical reports.
+        &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;go-tabpanel&quot; id=&quot;demo-panel-files&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;demo-tab-files&quot; tabindex=&quot;0&quot;&gt;
+        &lt;p&gt;Sample files: patient label scan, consent form and previous report.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre>
+                        </details>
+                    </section>
+                    <section class="sc-comp" id="alerts" aria-labelledby="alerts-h">
+                        <div class="sc-comp__head">
+                            <h3 id="alerts-h">Alert</h3>
+                            <p>One line of state with an icon tile.</p>
+                        </div>
+                        <div class="sc-demo">
+                            <div class="sc-stack">
+                                <div class="go-alert go-alert--info" role="status">
+                                    <span class="go-alert__icon">
+                                        <span class="go-icon go-icon--info go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                    <div class="go-alert__text">
+                                        <div class="go-alert__title">Scan the patient label</div>
+                                        <div class="go-alert__body">
+                                            The card is filled automatically and stays editable.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="go-alert go-alert--ai" role="status">
+                                    <span class="go-alert__icon">
+                                        <span class="go-icon go-icon--microphone go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                    <div class="go-alert__text">
+                                        <div class="go-alert__title">Dictation ready</div>
+                                        <div class="go-alert__body">The report follows the guideline template.</div>
+                                    </div>
+                                </div>
+                                <div class="go-alert go-alert--success" role="status">
+                                    <span class="go-alert__icon">
+                                        <span class="go-icon go-icon--check go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                    <div class="go-alert__text">
+                                        <div class="go-alert__title">Report shared with the patient</div>
+                                        <div class="go-alert__body">
+                                            Sent by email today at 10:42. A copy is saved in Files.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="go-alert go-alert--warning" role="status">
+                                    <span class="go-alert__icon">
+                                        <span class="go-icon go-icon--warning go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                    <div class="go-alert__text">
+                                        <div class="go-alert__title">Waiting for anapath results</div>
+                                        <div class="go-alert__body">
+                                            The recommendation is on hold. We will notify you when the results arrive.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="go-alert go-alert--error" role="alert">
+                                    <span class="go-alert__icon">
+                                        <span class="go-icon go-icon--close go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                    <div class="go-alert__text">
+                                        <div class="go-alert__title">The label could not be read</div>
+                                        <div class="go-alert__body">Retake the photo in better light.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <dl class="sc-notes">
+                            <div>
+                                <dt>When to use</dt>
+                                <dd>Next steps, AI hints and system messages inside a screen.</dd>
+                            </div>
+                            <div>
+                                <dt>Variants</dt>
+                                <dd>Info, AI, success, warning, error.</dd>
+                            </div>
+                            <div>
+                                <dt>Accessibility</dt>
+                                <!-- prettier-ignore -->
+                                <dd>Icon and title carry the meaning; errors use <code>role="alert"</code>.</dd>
+                            </div>
+                        </dl>
+                        <details class="sc-code">
+                            <summary>HTML</summary>
+                            <pre class="sc-pre">
+&lt;div class=&quot;sc-stack&quot;&gt;
+    &lt;div class=&quot;go-alert go-alert--info&quot; role=&quot;status&quot;&gt;
+        &lt;span class=&quot;go-alert__icon&quot;&gt;
+            &lt;span class=&quot;go-icon go-icon--info go-icon--16&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;div class=&quot;go-alert__text&quot;&gt;
+            &lt;div class=&quot;go-alert__title&quot;&gt;Scan the patient label&lt;/div&gt;
+            &lt;div class=&quot;go-alert__body&quot;&gt;
+                The card is filled automatically and stays editable.
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;go-alert go-alert--ai&quot; role=&quot;status&quot;&gt;
+        &lt;span class=&quot;go-alert__icon&quot;&gt;
+            &lt;span class=&quot;go-icon go-icon--microphone go-icon--16&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;div class=&quot;go-alert__text&quot;&gt;
+            &lt;div class=&quot;go-alert__title&quot;&gt;Dictation ready&lt;/div&gt;
+            &lt;div class=&quot;go-alert__body&quot;&gt;The report follows the guideline template.&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;go-alert go-alert--success&quot; role=&quot;status&quot;&gt;
+        &lt;span class=&quot;go-alert__icon&quot;&gt;
+            &lt;span class=&quot;go-icon go-icon--check go-icon--16&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;div class=&quot;go-alert__text&quot;&gt;
+            &lt;div class=&quot;go-alert__title&quot;&gt;Report shared with the patient&lt;/div&gt;
+            &lt;div class=&quot;go-alert__body&quot;&gt;
+                Sent by email today at 10:42. A copy is saved in Files.
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;go-alert go-alert--warning&quot; role=&quot;status&quot;&gt;
+        &lt;span class=&quot;go-alert__icon&quot;&gt;
+            &lt;span class=&quot;go-icon go-icon--warning go-icon--16&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;div class=&quot;go-alert__text&quot;&gt;
+            &lt;div class=&quot;go-alert__title&quot;&gt;Waiting for anapath results&lt;/div&gt;
+            &lt;div class=&quot;go-alert__body&quot;&gt;
+                The recommendation is on hold. We will notify you when the results arrive.
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;go-alert go-alert--error&quot; role=&quot;alert&quot;&gt;
+        &lt;span class=&quot;go-alert__icon&quot;&gt;
+            &lt;span class=&quot;go-icon go-icon--close go-icon--16&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;div class=&quot;go-alert__text&quot;&gt;
+            &lt;div class=&quot;go-alert__title&quot;&gt;The label could not be read&lt;/div&gt;
+            &lt;div class=&quot;go-alert__body&quot;&gt;Retake the photo in better light.&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre>
+                        </details>
+                    </section>
+                    <section class="sc-comp" id="cards" aria-labelledby="cards-h">
+                        <div class="sc-comp__head">
+                            <h3 id="cards-h">Cards and metrics</h3>
+                            <p>Patients and quality indicators.</p>
+                        </div>
+                        <div class="sc-demo">
+                            <div class="sc-cards">
+                                <article class="go-card go-pcard">
+                                    <div class="go-pcard__top">
+                                        <h3 class="go-pcard__name">Nicolas Cugnot</h3>
+                                        <span class="go-badge go-badge--waiting-anapath">
+                                            <span class="go-badge__dot" aria-hidden="true"></span>
+                                            Waiting anapath
+                                        </span>
+                                    </div>
+                                    <div class="go-pcard__doctor">Dr. Martin</div>
+                                    <div class="go-pcard__foot">
+                                        <span class="go-pcard__date">
+                                            <span class="go-icon go-icon--clock go-icon--14" aria-hidden="true"></span>
+                                            Updated Apr 4, 2025
+                                        </span>
+                                        <a
+                                            href="patient.html"
+                                            class="go-link"
+                                            aria-label="View details of Nicolas Cugnot"
+                                        >
+                                            View details
+                                            <span
+                                                class="go-icon go-icon--chevron-right go-icon--16"
+                                                aria-hidden="true"
+                                            ></span>
+                                        </a>
+                                    </div>
+                                </article>
+                                <section class="go-card go-metric">
+                                    <div class="go-metric__head">
+                                        <div>
+                                            <h3 class="go-metric__title">Polyp detection rate</h3>
+                                            <div class="go-metric__sub">All procedures · target ≥ 40%</div>
+                                        </div>
+                                        <div class="go-metric__right">
+                                            <span class="go-badge go-badge--reco-done">
+                                                <span class="go-badge__dot"></span>
+                                                OK
+                                            </span>
+                                            <span class="go-metric__info" title="How this is calculated">
+                                                <span
+                                                    class="go-icon go-icon--info go-icon--16"
+                                                    aria-hidden="true"
+                                                ></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="go-metric__valrow">
+                                        <span class="go-metric__value">55%</span>
+                                    </div>
+                                    <div
+                                        class="go-progress go-progress--brand"
+                                        role="progressbar"
+                                        aria-valuenow="55"
+                                        aria-valuemin="0"
+                                        aria-valuemax="100"
+                                        aria-label="Polyp detection rate"
+                                    >
+                                        <div class="go-progress__track">
+                                            <div class="go-progress__bar" style="width: 55%"></div>
+                                        </div>
+                                        <div class="go-progress__target" style="left: 40%" title="Target 40%"></div>
+                                    </div>
+                                </section>
+                                <section class="go-card go-metric">
+                                    <div class="go-metric__head">
+                                        <div>
+                                            <h3 class="go-metric__title">ADR · FIT+</h3>
+                                            <div class="go-metric__sub">FIT+ procedures · target ≥ 45%</div>
+                                        </div>
+                                        <div class="go-metric__right">
+                                            <span class="go-badge go-badge--reco-proposal">
+                                                <span class="go-badge__dot"></span>
+                                                Below target
+                                            </span>
+                                            <span class="go-metric__info" title="How this is calculated">
+                                                <span
+                                                    class="go-icon go-icon--info go-icon--16"
+                                                    aria-hidden="true"
+                                                ></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="go-metric__valrow">
+                                        <span class="go-metric__value">38%</span>
+                                    </div>
+                                    <div
+                                        class="go-progress go-progress--attention"
+                                        role="progressbar"
+                                        aria-valuenow="38"
+                                        aria-valuemin="0"
+                                        aria-valuemax="100"
+                                        aria-label="ADR · FIT+"
+                                    >
+                                        <div class="go-progress__track">
+                                            <div class="go-progress__bar" style="width: 38%"></div>
+                                        </div>
+                                        <div class="go-progress__target" style="left: 45%" title="Target 45%"></div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <dl class="sc-notes">
+                            <div>
+                                <dt>When to use</dt>
+                                <dd>Patient list grid; statistics against their targets.</dd>
+                            </div>
+                            <div>
+                                <dt>Variants</dt>
+                                <dd>Patient card, metric card, hero metric (below).</dd>
+                            </div>
+                            <div>
+                                <dt>Accessibility</dt>
+                                <!-- prettier-ignore -->
+                                <dd>Progress uses <code>role="progressbar"</code> with values; the target is in text too.</dd>
+                            </div>
+                        </dl>
+                        <details class="sc-code">
+                            <summary>HTML</summary>
+                            <pre class="sc-pre">
+&lt;div class=&quot;sc-cards&quot;&gt;
+    &lt;article class=&quot;go-card go-pcard&quot;&gt;
+        &lt;div class=&quot;go-pcard__top&quot;&gt;
+            &lt;h3 class=&quot;go-pcard__name&quot;&gt;Nicolas Cugnot&lt;/h3&gt;
+            &lt;span class=&quot;go-badge go-badge--waiting-anapath&quot;&gt;
+                &lt;span class=&quot;go-badge__dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                Waiting anapath
+            &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;go-pcard__doctor&quot;&gt;Dr. Martin&lt;/div&gt;
+        &lt;div class=&quot;go-pcard__foot&quot;&gt;
+            &lt;span class=&quot;go-pcard__date&quot;&gt;
+                &lt;span class=&quot;go-icon go-icon--clock go-icon--14&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                Updated Apr 4, 2025
+            &lt;/span&gt;
+            &lt;a href=&quot;patient.html&quot; class=&quot;go-link&quot; aria-label=&quot;View details of Nicolas Cugnot&quot;&gt;
+                View details
+                &lt;span class=&quot;go-icon go-icon--chevron-right go-icon--16&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+            &lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/article&gt;
+    &lt;section class=&quot;go-card go-metric&quot;&gt;
+        &lt;div class=&quot;go-metric__head&quot;&gt;
+            &lt;div&gt;
+                &lt;h3 class=&quot;go-metric__title&quot;&gt;Polyp detection rate&lt;/h3&gt;
+                &lt;div class=&quot;go-metric__sub&quot;&gt;All procedures · target ≥ 40%&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;go-metric__right&quot;&gt;
+                &lt;span class=&quot;go-badge go-badge--reco-done&quot;&gt;
+                    &lt;span class=&quot;go-badge__dot&quot;&gt;&lt;/span&gt;
+                    OK
+                &lt;/span&gt;
+                &lt;span class=&quot;go-metric__info&quot; title=&quot;How this is calculated&quot;&gt;
+                    &lt;span class=&quot;go-icon go-icon--info go-icon--16&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;go-metric__valrow&quot;&gt;
+            &lt;span class=&quot;go-metric__value&quot;&gt;55%&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;go-progress go-progress--brand&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;55&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-label=&quot;Polyp detection rate&quot;&gt;
+            &lt;div class=&quot;go-progress__track&quot;&gt;
+                &lt;div class=&quot;go-progress__bar&quot; style=&quot;width: 55%&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;go-progress__target&quot; style=&quot;left: 40%&quot; title=&quot;Target 40%&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;go-card go-metric&quot;&gt;
+        &lt;div class=&quot;go-metric__head&quot;&gt;
+            &lt;div&gt;
+                &lt;h3 class=&quot;go-metric__title&quot;&gt;ADR · FIT+&lt;/h3&gt;
+                &lt;div class=&quot;go-metric__sub&quot;&gt;FIT+ procedures · target ≥ 45%&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;go-metric__right&quot;&gt;
+                &lt;span class=&quot;go-badge go-badge--reco-proposal&quot;&gt;
+                    &lt;span class=&quot;go-badge__dot&quot;&gt;&lt;/span&gt;
+                    Below target
+                &lt;/span&gt;
+                &lt;span class=&quot;go-metric__info&quot; title=&quot;How this is calculated&quot;&gt;
+                    &lt;span class=&quot;go-icon go-icon--info go-icon--16&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;go-metric__valrow&quot;&gt;
+            &lt;span class=&quot;go-metric__value&quot;&gt;38%&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;go-progress go-progress--attention&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;38&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-label=&quot;ADR · FIT+&quot;&gt;
+            &lt;div class=&quot;go-progress__track&quot;&gt;
+                &lt;div class=&quot;go-progress__bar&quot; style=&quot;width: 38%&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;go-progress__target&quot; style=&quot;left: 45%&quot; title=&quot;Target 45%&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+&lt;/div&gt;</pre>
+                        </details>
+                    </section>
+                    <section class="sc-comp" id="table" aria-labelledby="table-h">
+                        <div class="sc-comp__head">
+                            <h3 id="table-h">Table</h3>
+                            <p>Today’s procedures.</p>
+                        </div>
+                        <div class="sc-demo">
+                            <section class="go-card go-table">
+                                <div class="go-table__head">
+                                    <h3 class="go-card__title">Procedures today</h3>
+                                </div>
+                                <div class="go-table__scroll">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: left">Time</th>
+                                                <th style="text-align: left">Patient</th>
+                                                <th style="text-align: left">Exam</th>
+                                                <th style="text-align: left">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td style="text-align: left">08:30</td>
+                                                <td style="text-align: left">Nicolas Cugnot</td>
+                                                <td style="text-align: left">Screening colonoscopy</td>
+                                                <td style="text-align: left">
+                                                    <span class="go-badge go-badge--minutes-done">
+                                                        <span class="go-badge__dot" aria-hidden="true"></span>
+                                                        Minutes done
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align: left">09:15</td>
+                                                <td style="text-align: left">Marie Dubois</td>
+                                                <td style="text-align: left">FIT+ colonoscopy</td>
+                                                <td style="text-align: left">
+                                                    <span class="go-badge go-badge--open">
+                                                        <span class="go-badge__dot" aria-hidden="true"></span>
+                                                        Open
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align: left">10:00</td>
+                                                <td style="text-align: left">Julien Moreau</td>
+                                                <td style="text-align: left">Gastroscopy</td>
+                                                <td style="text-align: left">
+                                                    <span class="go-badge go-badge--waiting-anapath">
+                                                        <span class="go-badge__dot" aria-hidden="true"></span>
+                                                        Waiting anapath
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+                        </div>
+                        <dl class="sc-notes">
+                            <div>
+                                <dt>When to use</dt>
+                                <dd>Real tabular data only.</dd>
+                            </div>
+                            <div>
+                                <dt>Variants</dt>
+                                <dd>With avatar, sub-line and status cells.</dd>
+                            </div>
+                            <div>
+                                <dt>Accessibility</dt>
+                                <dd>Native table with header cells; scrolls sideways when space is short.</dd>
+                            </div>
+                        </dl>
+                        <details class="sc-code">
+                            <summary>HTML</summary>
+                            <pre class="sc-pre">
+&lt;section class=&quot;go-card go-table&quot;&gt;
+    &lt;div class=&quot;go-table__head&quot;&gt;
+        &lt;h3 class=&quot;go-card__title&quot;&gt;Procedures today&lt;/h3&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;go-table__scroll&quot;&gt;
+        &lt;table&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;th style=&quot;text-align: left&quot;&gt;Time&lt;/th&gt;
+                    &lt;th style=&quot;text-align: left&quot;&gt;Patient&lt;/th&gt;
+                    &lt;th style=&quot;text-align: left&quot;&gt;Exam&lt;/th&gt;
+                    &lt;th style=&quot;text-align: left&quot;&gt;Status&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                &lt;tr&gt;
+                    &lt;td style=&quot;text-align: left&quot;&gt;08:30&lt;/td&gt;
+                    &lt;td style=&quot;text-align: left&quot;&gt;Nicolas Cugnot&lt;/td&gt;
+                    &lt;td style=&quot;text-align: left&quot;&gt;Screening colonoscopy&lt;/td&gt;
+                    &lt;td style=&quot;text-align: left&quot;&gt;
+                        &lt;span class=&quot;go-badge go-badge--minutes-done&quot;&gt;
+                            &lt;span class=&quot;go-badge__dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                            Minutes done
+                        &lt;/span&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td style=&quot;text-align: left&quot;&gt;09:15&lt;/td&gt;
+                    &lt;td style=&quot;text-align: left&quot;&gt;Marie Dubois&lt;/td&gt;
+                    &lt;td style=&quot;text-align: left&quot;&gt;FIT+ colonoscopy&lt;/td&gt;
+                    &lt;td style=&quot;text-align: left&quot;&gt;
+                        &lt;span class=&quot;go-badge go-badge--open&quot;&gt;
+                            &lt;span class=&quot;go-badge__dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                            Open
+                        &lt;/span&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td style=&quot;text-align: left&quot;&gt;10:00&lt;/td&gt;
+                    &lt;td style=&quot;text-align: left&quot;&gt;Julien Moreau&lt;/td&gt;
+                    &lt;td style=&quot;text-align: left&quot;&gt;Gastroscopy&lt;/td&gt;
+                    &lt;td style=&quot;text-align: left&quot;&gt;
+                        &lt;span class=&quot;go-badge go-badge--waiting-anapath&quot;&gt;
+                            &lt;span class=&quot;go-badge__dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                            Waiting anapath
+                        &lt;/span&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/section&gt;</pre>
+                        </details>
+                    </section>
+                    <section class="sc-comp" id="progress" aria-labelledby="progress-h">
+                        <div class="sc-comp__head">
+                            <h3 id="progress-h">Report progress</h3>
+                            <p>The five steps of a report.</p>
+                        </div>
+                        <div class="sc-demo">
+                            <section class="go-card go-rp">
+                                <div class="go-rp__head">
+                                    <h3 class="go-card__title">Report progress</h3>
+                                    <span class="go-rp__count">Step 2 of 5</span>
+                                </div>
+                                <ol class="go-rp__steps">
+                                    <li class="go-rp__step is-done">
+                                        <span class="go-rp__bar"></span>
+                                        <div class="go-rp__row">
+                                            <span class="go-rp__num">
+                                                <span
+                                                    class="go-icon go-icon--check go-icon--14"
+                                                    aria-hidden="true"
+                                                ></span>
+                                            </span>
+                                            <div>
+                                                <div class="go-rp__title">Patient label</div>
+                                                <div class="go-rp__desc">Added 07/04/2025</div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="go-rp__step is-current">
+                                        <span class="go-rp__bar"></span>
+                                        <div class="go-rp__row">
+                                            <span class="go-rp__num">2</span>
+                                            <div>
+                                                <div class="go-rp__title">Medical report</div>
+                                                <div class="go-rp__desc">Dictate on mobile</div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="go-rp__step is-optional">
+                                        <span class="go-rp__bar"></span>
+                                        <div class="go-rp__row">
+                                            <span class="go-rp__num">3</span>
+                                            <div>
+                                                <div class="go-rp__title">Anapath · if needed</div>
+                                                <div class="go-rp__desc">Upload when results arrive</div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="go-rp__step is-todo">
+                                        <span class="go-rp__bar"></span>
+                                        <div class="go-rp__row">
+                                            <span class="go-rp__num">4</span>
+                                            <div>
+                                                <div class="go-rp__title">Recommendation</div>
+                                                <div class="go-rp__desc">AI suggestion, validated</div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="go-rp__step is-todo">
+                                        <span class="go-rp__bar"></span>
+                                        <div class="go-rp__row">
+                                            <span class="go-rp__num">5</span>
+                                            <div>
+                                                <div class="go-rp__title">Shared with patient</div>
+                                                <div class="go-rp__desc">Directly or via secretary</div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ol>
+                            </section>
+                        </div>
+                        <dl class="sc-notes">
+                            <div>
+                                <dt>When to use</dt>
+                                <dd>Top of the patient card.</dd>
+                            </div>
+                            <div>
+                                <dt>Variants</dt>
+                                <dd>Done, current, optional (dashed), to do.</dd>
+                            </div>
+                            <div>
+                                <dt>Accessibility</dt>
+                                <dd>Step count is written out: “Step 2 of 5”.</dd>
+                            </div>
+                        </dl>
+                        <details class="sc-code">
+                            <summary>HTML</summary>
+                            <pre class="sc-pre">
+&lt;section class=&quot;go-card go-rp&quot;&gt;
+    &lt;div class=&quot;go-rp__head&quot;&gt;
+        &lt;h3 class=&quot;go-card__title&quot;&gt;Report progress&lt;/h3&gt;
+        &lt;span class=&quot;go-rp__count&quot;&gt;Step 2 of 5&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;ol class=&quot;go-rp__steps&quot;&gt;
+        &lt;li class=&quot;go-rp__step is-done&quot;&gt;
+            &lt;span class=&quot;go-rp__bar&quot;&gt;&lt;/span&gt;
+            &lt;div class=&quot;go-rp__row&quot;&gt;
+                &lt;span class=&quot;go-rp__num&quot;&gt;
+                    &lt;span class=&quot;go-icon go-icon--check go-icon--14&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;/span&gt;
+                &lt;div&gt;
+                    &lt;div class=&quot;go-rp__title&quot;&gt;Patient label&lt;/div&gt;
+                    &lt;div class=&quot;go-rp__desc&quot;&gt;Added 07/04/2025&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;go-rp__step is-current&quot;&gt;
+            &lt;span class=&quot;go-rp__bar&quot;&gt;&lt;/span&gt;
+            &lt;div class=&quot;go-rp__row&quot;&gt;
+                &lt;span class=&quot;go-rp__num&quot;&gt;2&lt;/span&gt;
+                &lt;div&gt;
+                    &lt;div class=&quot;go-rp__title&quot;&gt;Medical report&lt;/div&gt;
+                    &lt;div class=&quot;go-rp__desc&quot;&gt;Dictate on mobile&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;go-rp__step is-optional&quot;&gt;
+            &lt;span class=&quot;go-rp__bar&quot;&gt;&lt;/span&gt;
+            &lt;div class=&quot;go-rp__row&quot;&gt;
+                &lt;span class=&quot;go-rp__num&quot;&gt;3&lt;/span&gt;
+                &lt;div&gt;
+                    &lt;div class=&quot;go-rp__title&quot;&gt;Anapath · if needed&lt;/div&gt;
+                    &lt;div class=&quot;go-rp__desc&quot;&gt;Upload when results arrive&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;go-rp__step is-todo&quot;&gt;
+            &lt;span class=&quot;go-rp__bar&quot;&gt;&lt;/span&gt;
+            &lt;div class=&quot;go-rp__row&quot;&gt;
+                &lt;span class=&quot;go-rp__num&quot;&gt;4&lt;/span&gt;
+                &lt;div&gt;
+                    &lt;div class=&quot;go-rp__title&quot;&gt;Recommendation&lt;/div&gt;
+                    &lt;div class=&quot;go-rp__desc&quot;&gt;AI suggestion, validated&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;go-rp__step is-todo&quot;&gt;
+            &lt;span class=&quot;go-rp__bar&quot;&gt;&lt;/span&gt;
+            &lt;div class=&quot;go-rp__row&quot;&gt;
+                &lt;span class=&quot;go-rp__num&quot;&gt;5&lt;/span&gt;
+                &lt;div&gt;
+                    &lt;div class=&quot;go-rp__title&quot;&gt;Shared with patient&lt;/div&gt;
+                    &lt;div class=&quot;go-rp__desc&quot;&gt;Directly or via secretary&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/section&gt;</pre>
+                        </details>
+                    </section>
+                    <section class="sc-comp" id="navigation" aria-labelledby="navigation-h">
+                        <div class="sc-comp__head">
+                            <h3 id="navigation-h">Navigation</h3>
+                            <p>The app and the patient card.</p>
+                        </div>
+                        <div class="sc-demo">
+                            <div class="sc-navdemo">
+                                <aside class="go-side">
+                                    <div class="go-side__brand">
+                                        <img src="img/mark.png" alt="" width="48" height="48" />
+                                        <!-- prettier-ignore -->
+                                        <span class="go-side__word">Gastr<span>Optim</span></span>
+                                    </div>
+                                    <nav class="go-nav" aria-label="Main">
+                                        <button type="button" class="go-nav__item">
+                                            <span class="go-icon go-icon--home" aria-hidden="true"></span>
+                                            Dashboard
+                                        </button>
+                                        <button type="button" class="go-nav__item is-on" aria-current="page">
+                                            <span class="go-icon go-icon--patients" aria-hidden="true"></span>
+                                            Patient list
+                                        </button>
+                                        <button type="button" class="go-nav__item">
+                                            <span class="go-icon go-icon--bell" aria-hidden="true"></span>
+                                            Notifications
+                                        </button>
+                                        <button type="button" class="go-nav__item">
+                                            <span class="go-icon go-icon--chart" aria-hidden="true"></span>
+                                            Statistics
+                                        </button>
+                                        <button type="button" class="go-nav__item">
+                                            <span class="go-icon go-icon--settings" aria-hidden="true"></span>
+                                            Settings
+                                        </button>
+                                    </nav>
+                                    <div class="go-side__user">
+                                        <span
+                                            class="go-avatar go-avatar--m go-avatar--brand"
+                                            aria-label="Dr. Claire Martin"
+                                            role="img"
+                                        >
+                                            DC
+                                        </span>
+                                        <div>
+                                            <div class="go-side__uname">Dr. Claire Martin</div>
+                                            <div class="go-side__urole">Doctor</div>
+                                            <span class="go-side__active">
+                                                <span class="go-badge__dot"></span>
+                                                Active
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="go-nav__item go-side__out">
+                                        <span class="go-icon go-icon--logout" aria-hidden="true"></span>
+                                        Log out
+                                    </button>
+                                </aside>
+                                <aside class="go-side go-side--patient" data-theme="inverted">
+                                    <div class="go-side__over">Patient card</div>
+                                    <div class="go-side__patient">
+                                        <span
+                                            class="go-avatar go-avatar--m go-avatar--inverse"
+                                            aria-label="Nicolas Cugnot"
+                                            role="img"
+                                        >
+                                            NC
+                                        </span>
+                                        <div>
+                                            <div class="go-side__uname">Nicolas Cugnot</div>
+                                            <div class="go-side__urole">23/04/1957</div>
+                                        </div>
+                                    </div>
+                                    <div class="go-side__pstatus">
+                                        <span class="go-badge go-badge--open">
+                                            <span class="go-badge__dot" aria-hidden="true"></span>
+                                            Open
+                                        </span>
+                                    </div>
+                                    <nav class="go-nav" aria-label="Patient card">
+                                        <a href="patient.html" class="go-nav__item is-on" aria-current="page">
+                                            <span class="go-icon go-icon--info" aria-hidden="true"></span>
+                                            General info
+                                        </a>
+                                        <a href="patient.html#progress" class="go-nav__item">
+                                            <span class="go-icon go-icon--report" aria-hidden="true"></span>
+                                            Medical report
+                                        </a>
+                                        <span
+                                            class="go-nav__item is-disabled"
+                                            aria-disabled="true"
+                                            title="Not included in this excerpt"
+                                        >
+                                            <span class="go-icon go-icon--clipboard" aria-hidden="true"></span>
+                                            Recommendations
+                                        </span>
+                                        <a href="patient.html#files" class="go-nav__item">
+                                            <span class="go-icon go-icon--file" aria-hidden="true"></span>
+                                            Files
+                                        </a>
+                                    </nav>
+                                    <a href="patients.html" class="go-nav__item go-side__out">
+                                        <span class="go-icon go-icon--arrow-left" aria-hidden="true"></span>
+                                        Patient list
+                                    </a>
+                                </aside>
+                            </div>
+                        </div>
+                        <dl class="sc-notes">
+                            <div>
+                                <dt>When to use</dt>
+                                <dd>Main sidebar on every screen; dark sidebar inside a patient record.</dd>
+                            </div>
+                            <div>
+                                <dt>Variants</dt>
+                                <dd>Light main sidebar, inverted patient sidebar.</dd>
+                            </div>
+                            <div>
+                                <dt>Accessibility</dt>
+                                <!-- prettier-ignore -->
+                                <dd>Named nav landmarks; the current item uses <code>aria-current="page"</code>.</dd>
+                            </div>
+                        </dl>
+                        <details class="sc-code">
+                            <summary>HTML</summary>
+                            <pre class="sc-pre">
+&lt;div class=&quot;sc-navdemo&quot;&gt;
+    &lt;aside class=&quot;go-side&quot;&gt;
+        &lt;div class=&quot;go-side__brand&quot;&gt;
+            &lt;img src=&quot;img/mark.png&quot; alt=&quot;&quot; width=&quot;48&quot; height=&quot;48&quot;&gt;
+            &lt;!-- prettier-ignore --&gt;
+            &lt;span class=&quot;go-side__word&quot;&gt;Gastr&lt;span&gt;Optim&lt;/span&gt;&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;nav class=&quot;go-nav&quot; aria-label=&quot;Main&quot;&gt;
+            &lt;button type=&quot;button&quot; class=&quot;go-nav__item&quot;&gt;
+                &lt;span class=&quot;go-icon go-icon--home&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                Dashboard
+            &lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;go-nav__item is-on&quot; aria-current=&quot;page&quot;&gt;
+                &lt;span class=&quot;go-icon go-icon--patients&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                Patient list
+            &lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;go-nav__item&quot;&gt;
+                &lt;span class=&quot;go-icon go-icon--bell&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                Notifications
+            &lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;go-nav__item&quot;&gt;
+                &lt;span class=&quot;go-icon go-icon--chart&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                Statistics
+            &lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;go-nav__item&quot;&gt;
+                &lt;span class=&quot;go-icon go-icon--settings&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                Settings
+            &lt;/button&gt;
+        &lt;/nav&gt;
+        &lt;div class=&quot;go-side__user&quot;&gt;
+            &lt;span class=&quot;go-avatar go-avatar--m go-avatar--brand&quot; aria-label=&quot;Dr. Claire Martin&quot; role=&quot;img&quot;&gt;
+                DC
+            &lt;/span&gt;
+            &lt;div&gt;
+                &lt;div class=&quot;go-side__uname&quot;&gt;Dr. Claire Martin&lt;/div&gt;
+                &lt;div class=&quot;go-side__urole&quot;&gt;Doctor&lt;/div&gt;
+                &lt;span class=&quot;go-side__active&quot;&gt;
+                    &lt;span class=&quot;go-badge__dot&quot;&gt;&lt;/span&gt;
+                    Active
+                &lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;button type=&quot;button&quot; class=&quot;go-nav__item go-side__out&quot;&gt;
+            &lt;span class=&quot;go-icon go-icon--logout&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+            Log out
+        &lt;/button&gt;
+    &lt;/aside&gt;
+    &lt;aside class=&quot;go-side go-side--patient&quot; data-theme=&quot;inverted&quot;&gt;
+        &lt;div class=&quot;go-side__over&quot;&gt;Patient card&lt;/div&gt;
+        &lt;div class=&quot;go-side__patient&quot;&gt;
+            &lt;span class=&quot;go-avatar go-avatar--m go-avatar--inverse&quot; aria-label=&quot;Nicolas Cugnot&quot; role=&quot;img&quot;&gt;
+                NC
+            &lt;/span&gt;
+            &lt;div&gt;
+                &lt;div class=&quot;go-side__uname&quot;&gt;Nicolas Cugnot&lt;/div&gt;
+                &lt;div class=&quot;go-side__urole&quot;&gt;23/04/1957&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;go-side__pstatus&quot;&gt;
+            &lt;span class=&quot;go-badge go-badge--open&quot;&gt;
+                &lt;span class=&quot;go-badge__dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                Open
+            &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;nav class=&quot;go-nav&quot; aria-label=&quot;Patient card&quot;&gt;
+            &lt;a href=&quot;patient.html&quot; class=&quot;go-nav__item is-on&quot; aria-current=&quot;page&quot;&gt;
+                &lt;span class=&quot;go-icon go-icon--info&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                General info
+            &lt;/a&gt;
+            &lt;a href=&quot;patient.html#progress&quot; class=&quot;go-nav__item&quot;&gt;
+                &lt;span class=&quot;go-icon go-icon--report&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                Medical report
+            &lt;/a&gt;
+            &lt;span class=&quot;go-nav__item is-disabled&quot; aria-disabled=&quot;true&quot; title=&quot;Not included in this excerpt&quot;&gt;
+                &lt;span class=&quot;go-icon go-icon--clipboard&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                Recommendations
+            &lt;/span&gt;
+            &lt;a href=&quot;patient.html#files&quot; class=&quot;go-nav__item&quot;&gt;
+                &lt;span class=&quot;go-icon go-icon--file&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                Files
+            &lt;/a&gt;
+        &lt;/nav&gt;
+        &lt;a href=&quot;patients.html&quot; class=&quot;go-nav__item go-side__out&quot;&gt;
+            &lt;span class=&quot;go-icon go-icon--arrow-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+            Patient list
+        &lt;/a&gt;
+    &lt;/aside&gt;
+&lt;/div&gt;</pre>
+                        </details>
+                    </section>
+                </div>
+            </section>
+            <section class="sc-sec sc-sec--tint" id="screens" aria-labelledby="s-h">
+                <div class="sc-wrap">
+                    <h2 id="s-h">Screens built from the library</h2>
+                    <p class="sc-sec__lead">
+                        Four screens of the web platform, made only of the components above. Open one to click through:
+                        navigation, patient cards and filters work.
+                    </p>
+                    <div class="sc-screens">
+                        <a class="sc-screen" href="dashboard.html">
+                            <span class="sc-shot">
+                                <img src="img/dashboard-desktop.png" alt="" />
+                            </span>
+                            <strong>Dashboard</strong>
+                            <span>Notifications, today’s procedures, detection metrics</span>
+                        </a>
+                        <a class="sc-screen" href="patients.html">
+                            <span class="sc-shot">
+                                <img src="img/patients-desktop.png" alt="" />
+                            </span>
+                            <strong>Patient list</strong>
+                            <span>Search, filters, status chips, cards, pagination</span>
+                        </a>
+                        <a class="sc-screen" href="patient.html">
+                            <span class="sc-shot">
+                                <img src="img/patient-desktop.png" alt="" />
+                            </span>
+                            <strong>Patient card</strong>
+                            <span>Label data, report progress, next step, examination, files</span>
+                        </a>
+                        <a class="sc-screen" href="statistics.html">
+                            <span class="sc-shot">
+                                <img src="img/statistics-desktop.png" alt="" />
+                            </span>
+                            <strong>Statistics</strong>
+                            <span>Hero metric, quality indicators, monthly trend</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <section class="sc-sec" id="a11y" aria-labelledby="a-h">
+                <div class="sc-wrap">
+                    <h2 id="a-h">Accessibility in the code</h2>
+                    <p class="sc-sec__lead">
+                        This excerpt demonstrates keyboard interaction, semantic controls and checked text contrast.
+                        These checks support the WCAG 2.2 AA target; they are not a full conformance audit.
+                    </p>
+                    <ul class="sc-checks">
+                        <li>
+                            <strong>Not colour alone</strong>
+                            Every status has a word, every alert an icon and a title.
+                        </li>
+                        <li>
+                            <strong>Focus</strong>
+                            A visible ring on every control.
+                        </li>
+                        <li>
+                            <strong>Semantics</strong>
+                            Native buttons, inputs, tables and landmarks; ARIA only where HTML has no element.
+                        </li>
+                        <li>
+                            <strong>Readable without JavaScript</strong>
+                            Screens are complete HTML.
+                        </li>
+                        <li>
+                            <strong>Targets</strong>
+                            Button heights are 32–48px; fields and tabs are 44px. Compact controls retain visible
+                            keyboard focus.
+                        </li>
+                        <li>
+                            <strong>Motion</strong>
+                            Transitions switch off with reduced motion.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+        <footer class="sc-foot">
+            <div class="sc-wrap">
+                <span>GastrOptim · design system excerpt · sample patient data</span>
+                <span>HTML · CSS · custom properties</span>
+            </div>
+        </footer>
+        <script src="js/components.js" defer></script>
+        <script src="js/demo.js" defer></script>
+    </body>
+</html>

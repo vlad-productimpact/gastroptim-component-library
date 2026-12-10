@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Dashboard · GastrOptim</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="stylesheet" href="css/tokens.css" />
+        <link rel="stylesheet" href="css/components.css" />
+        <link rel="stylesheet" href="css/screens.css" />
+    </head>
+    <body data-demo-actions>
+        <a class="go-skip" href="#main">Skip to content</a>
+        <div class="sc-screenbar">
+            <a href="index.html">← Component library</a>
+            <nav aria-label="Screens">
+                <a href="dashboard.html" aria-current="page">Dashboard</a>
+                <a href="patients.html">Patient list</a>
+                <a href="patient.html">Patient card</a>
+                <a href="statistics.html">Statistics</a>
+            </nav>
+        </div>
+        <div class="go-app">
+            <aside class="go-side">
+                <div class="go-side__brand">
+                    <img src="img/mark.png" alt="" width="48" height="48" />
+                    <!-- prettier-ignore -->
+                    <span class="go-side__word">Gastr<span>Optim</span></span>
+                </div>
+                <nav class="go-nav" aria-label="Main">
+                    <a href="dashboard.html" class="go-nav__item is-on" aria-current="page">
+                        <span class="go-icon go-icon--home" aria-hidden="true"></span>
+                        Dashboard
+                    </a>
+                    <a href="patients.html" class="go-nav__item">
+                        <span class="go-icon go-icon--patients" aria-hidden="true"></span>
+                        Patient list
+                    </a>
+                    <span class="go-nav__item is-disabled" aria-disabled="true" title="Not included in this excerpt">
+                        <span class="go-icon go-icon--bell" aria-hidden="true"></span>
+                        Notifications
+                    </span>
+                    <a href="statistics.html" class="go-nav__item">
+                        <span class="go-icon go-icon--chart" aria-hidden="true"></span>
+                        Statistics
+                    </a>
+                    <span class="go-nav__item is-disabled" aria-disabled="true" title="Not included in this excerpt">
+                        <span class="go-icon go-icon--settings" aria-hidden="true"></span>
+                        Settings
+                    </span>
+                </nav>
+                <div class="go-side__user">
+                    <span class="go-avatar go-avatar--m go-avatar--brand" aria-label="Dr. Claire Martin" role="img">
+                        DC
+                    </span>
+                    <div>
+                        <div class="go-side__uname">Dr. Claire Martin</div>
+                        <div class="go-side__urole">Doctor</div>
+                        <span class="go-side__active">
+                            <span class="go-badge__dot"></span>
+                            Active
+                        </span>
+                    </div>
+                </div>
+                <button type="button" class="go-nav__item go-side__out">
+                    <span class="go-icon go-icon--logout" aria-hidden="true"></span>
+                    Log out
+                </button>
+            </aside>
+            <main class="go-main" id="main">
+                <div class="go-wrap">
+                    <header class="go-pagehead">
+                        <div>
+                            <div class="go-pagehead__date">
+                                <span class="go-icon go-icon--calendar go-icon--16" aria-hidden="true"></span>
+                                Monday, 7 April 2025
+                            </div>
+                            <h1>Good morning, Dr. Martin</h1>
+                        </div>
+                        <button
+                            type="button"
+                            aria-label="Help"
+                            title="Help"
+                            class="go-ibtn go-ibtn--outline go-ibtn--square go-ibtn--m"
+                        >
+                            <span class="go-icon go-icon--help" aria-hidden="true"></span>
+                        </button>
+                    </header>
+                    <div class="go-section">
+                        <h2 class="go-section__title">Recent notifications</h2>
+                        <span class="go-section__rule"></span>
+                    </div>
+                    <div class="go-g2">
+                        <article class="go-card go-note">
+                            <span class="go-note__icon go-note__icon--ai">
+                                <span class="go-icon go-icon--info" aria-hidden="true"></span>
+                            </span>
+                            <div class="go-note__text">
+                                <div class="go-note__title">Anapath results available</div>
+                                <div class="go-note__body">Patient: Nicolas Cugnot – results ready for review</div>
+                                <div class="go-note__time">2 hours ago</div>
+                            </div>
+                            <button
+                                type="button"
+                                aria-label="More actions"
+                                title="More actions"
+                                class="go-ibtn go-ibtn--ghost go-ibtn--square go-ibtn--s"
+                            >
+                                <span class="go-icon go-icon--more go-icon--16" aria-hidden="true"></span>
+                            </button>
+                        </article>
+                        <article class="go-card go-note">
+                            <span class="go-note__icon go-note__icon--warning">
+                                <span class="go-icon go-icon--bell" aria-hidden="true"></span>
+                            </span>
+                            <div class="go-note__text">
+                                <div class="go-note__title">Reminder: complete medical report</div>
+                                <div class="go-note__body">Patient: Marie Dubois – report pending for 2 days</div>
+                                <div class="go-note__time">5 hours ago</div>
+                            </div>
+                            <button
+                                type="button"
+                                aria-label="More actions"
+                                title="More actions"
+                                class="go-ibtn go-ibtn--ghost go-ibtn--square go-ibtn--s"
+                            >
+                                <span class="go-icon go-icon--more go-icon--16" aria-hidden="true"></span>
+                            </button>
+                        </article>
+                        <article class="go-card go-note">
+                            <span class="go-note__icon go-note__icon--brand">
+                                <span class="go-icon go-icon--mail" aria-hidden="true"></span>
+                            </span>
+                            <div class="go-note__text">
+                                <div class="go-note__title">Message from secretary</div>
+                                <div class="go-note__body">Anapath uploaded for patient Julien Moreau</div>
+                                <div class="go-note__time">Yesterday, 14:30</div>
+                            </div>
+                            <button
+                                type="button"
+                                aria-label="More actions"
+                                title="More actions"
+                                class="go-ibtn go-ibtn--ghost go-ibtn--square go-ibtn--s"
+                            >
+                                <span class="go-icon go-icon--more go-icon--16" aria-hidden="true"></span>
+                            </button>
+                        </article>
+                        <article class="go-card go-note">
+                            <span class="go-note__icon go-note__icon--success">
+                                <span class="go-icon go-icon--check" aria-hidden="true"></span>
+                            </span>
+                            <div class="go-note__text">
+                                <div class="go-note__title">Report validated</div>
+                                <div class="go-note__body">Medical report for Camille Bernard has been validated</div>
+                                <div class="go-note__time">Yesterday, 09:15</div>
+                            </div>
+                            <button
+                                type="button"
+                                aria-label="More actions"
+                                title="More actions"
+                                class="go-ibtn go-ibtn--ghost go-ibtn--square go-ibtn--s"
+                            >
+                                <span class="go-icon go-icon--more go-icon--16" aria-hidden="true"></span>
+                            </button>
+                        </article>
+                    </div>
+                    <div class="go-section">
+                        <h2 class="go-section__title">Today</h2>
+                        <span class="go-section__rule"></span>
+                    </div>
+                    <div class="go-g21">
+                        <section class="go-card go-table">
+                            <div class="go-table__head">
+                                <h3 class="go-card__title">Procedures</h3>
+                                <a href="patients.html" class="go-btn go-btn--ghost go-btn--s">
+                                    <span>Patient list</span>
+                                    <span class="go-icon go-icon--arrow-right go-icon--16" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                            <div class="go-table__scroll">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th style="text-align: left; width: 70px">Time</th>
+                                            <th style="text-align: left">Patient</th>
+                                            <th style="text-align: left">Exam</th>
+                                            <th style="text-align: left">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td style="text-align: left">08:30</td>
+                                            <td style="text-align: left">
+                                                <div class="go-cell-name">
+                                                    <span
+                                                        class="go-avatar go-avatar--s go-avatar--brand"
+                                                        aria-label="Nicolas Cugnot"
+                                                        role="img"
+                                                    >
+                                                        NC
+                                                    </span>
+                                                    <div>
+                                                        Nicolas Cugnot
+                                                        <div class="go-cell-sub">23/04/1957</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="text-align: left">Screening colonoscopy</td>
+                                            <td style="text-align: left">
+                                                <span class="go-badge go-badge--minutes-done">
+                                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                                    Minutes done
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: left">09:15</td>
+                                            <td style="text-align: left">
+                                                <div class="go-cell-name">
+                                                    <span
+                                                        class="go-avatar go-avatar--s go-avatar--brand"
+                                                        aria-label="Marie Dubois"
+                                                        role="img"
+                                                    >
+                                                        MD
+                                                    </span>
+                                                    <div>
+                                                        Marie Dubois
+                                                        <div class="go-cell-sub">02/11/1962</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="text-align: left">FIT+ colonoscopy</td>
+                                            <td style="text-align: left">
+                                                <span class="go-badge go-badge--open">
+                                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                                    Open
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: left">10:00</td>
+                                            <td style="text-align: left">
+                                                <div class="go-cell-name">
+                                                    <span
+                                                        class="go-avatar go-avatar--s go-avatar--brand"
+                                                        aria-label="Julien Moreau"
+                                                        role="img"
+                                                    >
+                                                        JM
+                                                    </span>
+                                                    <div>
+                                                        Julien Moreau
+                                                        <div class="go-cell-sub">17/06/1970</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="text-align: left">Gastroscopy</td>
+                                            <td style="text-align: left">
+                                                <span class="go-badge go-badge--open">
+                                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                                    Open
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: left">11:30</td>
+                                            <td style="text-align: left">
+                                                <div class="go-cell-name">
+                                                    <span
+                                                        class="go-avatar go-avatar--s go-avatar--brand"
+                                                        aria-label="Camille Bernard"
+                                                        role="img"
+                                                    >
+                                                        CB
+                                                    </span>
+                                                    <div>
+                                                        Camille Bernard
+                                                        <div class="go-cell-sub">09/01/1955</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="text-align: left">Surveillance colonoscopy</td>
+                                            <td style="text-align: left">
+                                                <span class="go-badge go-badge--open">
+                                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                                    Open
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                        <section class="go-card go-quick">
+                            <h3 class="go-card__title">Quick start</h3>
+                            <p>Scan the patient label, then dictate right after the procedure.</p>
+                            <button type="button" class="go-btn go-btn--primary go-btn--l go-btn--full">
+                                <span class="go-icon go-icon--camera" aria-hidden="true"></span>
+                                <span>Scan patient label</span>
+                            </button>
+                            <button type="button" class="go-btn go-btn--ai go-btn--l go-btn--full">
+                                <span class="go-icon go-icon--microphone" aria-hidden="true"></span>
+                                <span>Dictate report</span>
+                            </button>
+                            <div class="go-alert go-alert--ai" role="status">
+                                <span class="go-alert__icon">
+                                    <span class="go-icon go-icon--microphone go-icon--16" aria-hidden="true"></span>
+                                </span>
+                                <div class="go-alert__text">
+                                    <div class="go-alert__title">2 reports to dictate</div>
+                                    <div class="go-alert__body">Marie Dubois and Hugo Garnier</div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="go-section">
+                        <h2 class="go-section__title">Detection metrics</h2>
+                        <span class="go-section__rule"></span>
+                    </div>
+                    <section class="go-card go-metric go-metric--hero">
+                        <div class="go-metric__head">
+                            <div>
+                                <h3 class="go-metric__title">Adenoma detection rate</h3>
+                            </div>
+                            <div class="go-metric__right">
+                                <span class="go-badge go-badge--on-dark">
+                                    <span class="go-badge__dot"></span>
+                                    Above target
+                                </span>
+                            </div>
+                        </div>
+                        <div class="go-metric__valrow">
+                            <span class="go-metric__value">42%</span>
+                            <span class="go-metric__delta">+4 pts vs March</span>
+                        </div>
+                        <div
+                            class="go-progress go-progress--brand"
+                            role="progressbar"
+                            aria-valuenow="42"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-label="Adenoma detection rate"
+                        >
+                            <div class="go-progress__track">
+                                <div class="go-progress__bar" style="width: 42%"></div>
+                            </div>
+                            <div class="go-progress__target" style="left: 25%" title="Target 25%"></div>
+                        </div>
+                        <div class="go-metric__sub">Screening colonoscopies · target ≥ 25%</div>
+                    </section>
+                    <div class="go-g2">
+                        <section class="go-card go-metric">
+                            <div class="go-metric__head">
+                                <div>
+                                    <h3 class="go-metric__title">ADR · FIT+ colonoscopies</h3>
+                                    <div class="go-metric__sub">FIT+ procedures · target ≥ 45%</div>
+                                </div>
+                                <div class="go-metric__right">
+                                    <span class="go-badge go-badge--reco-proposal">
+                                        <span class="go-badge__dot"></span>
+                                        Below target
+                                    </span>
+                                    <span class="go-metric__info" title="How this is calculated">
+                                        <span class="go-icon go-icon--info go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="go-metric__valrow">
+                                <span class="go-metric__value">38%</span>
+                            </div>
+                            <div
+                                class="go-progress go-progress--attention"
+                                role="progressbar"
+                                aria-valuenow="38"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-label="ADR · FIT+ colonoscopies"
+                            >
+                                <div class="go-progress__track">
+                                    <div class="go-progress__bar" style="width: 38%"></div>
+                                </div>
+                                <div class="go-progress__target" style="left: 45%" title="Target 45%"></div>
+                            </div>
+                        </section>
+                        <section class="go-card go-metric">
+                            <div class="go-metric__head">
+                                <div>
+                                    <h3 class="go-metric__title">Polyp detection rate</h3>
+                                    <div class="go-metric__sub">All procedures · target ≥ 40%</div>
+                                </div>
+                                <div class="go-metric__right">
+                                    <span class="go-badge go-badge--reco-done">
+                                        <span class="go-badge__dot"></span>
+                                        OK
+                                    </span>
+                                    <span class="go-metric__info" title="How this is calculated">
+                                        <span class="go-icon go-icon--info go-icon--16" aria-hidden="true"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="go-metric__valrow">
+                                <span class="go-metric__value">55%</span>
+                            </div>
+                            <div
+                                class="go-progress go-progress--brand"
+                                role="progressbar"
+                                aria-valuenow="55"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-label="Polyp detection rate"
+                            >
+                                <div class="go-progress__track">
+                                    <div class="go-progress__bar" style="width: 55%"></div>
+                                </div>
+                                <div class="go-progress__target" style="left: 40%" title="Target 40%"></div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <script src="js/components.js" defer></script>
+        <script src="js/demo.js" defer></script>
+    </body>
+</html>

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Patient list · GastrOptim</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="stylesheet" href="css/tokens.css" />
+        <link rel="stylesheet" href="css/components.css" />
+        <link rel="stylesheet" href="css/screens.css" />
+    </head>
+    <body data-demo-actions>
+        <a class="go-skip" href="#main">Skip to content</a>
+        <div class="sc-screenbar">
+            <a href="index.html">← Component library</a>
+            <nav aria-label="Screens">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="patients.html" aria-current="page">Patient list</a>
+                <a href="patient.html">Patient card</a>
+                <a href="statistics.html">Statistics</a>
+            </nav>
+        </div>
+        <div class="go-app">
+            <aside class="go-side">
+                <div class="go-side__brand">
+                    <img src="img/mark.png" alt="" width="48" height="48" />
+                    <!-- prettier-ignore -->
+                    <span class="go-side__word">Gastr<span>Optim</span></span>
+                </div>
+                <nav class="go-nav" aria-label="Main">
+                    <a href="dashboard.html" class="go-nav__item">
+                        <span class="go-icon go-icon--home" aria-hidden="true"></span>
+                        Dashboard
+                    </a>
+                    <a href="patients.html" class="go-nav__item is-on" aria-current="page">
+                        <span class="go-icon go-icon--patients" aria-hidden="true"></span>
+                        Patient list
+                    </a>
+                    <span class="go-nav__item is-disabled" aria-disabled="true" title="Not included in this excerpt">
+                        <span class="go-icon go-icon--bell" aria-hidden="true"></span>
+                        Notifications
+                    </span>
+                    <a href="statistics.html" class="go-nav__item">
+                        <span class="go-icon go-icon--chart" aria-hidden="true"></span>
+                        Statistics
+                    </a>
+                    <span class="go-nav__item is-disabled" aria-disabled="true" title="Not included in this excerpt">
+                        <span class="go-icon go-icon--settings" aria-hidden="true"></span>
+                        Settings
+                    </span>
+                </nav>
+                <div class="go-side__user">
+                    <span class="go-avatar go-avatar--m go-avatar--brand" aria-label="Dr. Claire Martin" role="img">
+                        DC
+                    </span>
+                    <div>
+                        <div class="go-side__uname">Dr. Claire Martin</div>
+                        <div class="go-side__urole">Doctor</div>
+                        <span class="go-side__active">
+                            <span class="go-badge__dot"></span>
+                            Active
+                        </span>
+                    </div>
+                </div>
+                <button type="button" class="go-nav__item go-side__out">
+                    <span class="go-icon go-icon--logout" aria-hidden="true"></span>
+                    Log out
+                </button>
+            </aside>
+            <main class="go-main" id="main" data-patient-list data-page-size="6">
+                <div class="go-wrap">
+                    <header class="go-pagehead">
+                        <h1>Patient list</h1>
+                        <div class="go-actions">
+                            <button type="button" class="go-btn go-btn--secondary go-btn--m">
+                                <span class="go-icon go-icon--menu" aria-hidden="true"></span>
+                                <span>Column view</span>
+                            </button>
+                            <button
+                                type="button"
+                                aria-label="Refresh"
+                                title="Refresh"
+                                class="go-ibtn go-ibtn--outline go-ibtn--square go-ibtn--m"
+                            >
+                                <span class="go-icon go-icon--refresh" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </header>
+                    <div class="go-toolbar">
+                        <div class="go-input go-search">
+                            <span class="go-icon go-icon--search go-icon--18" aria-hidden="true"></span>
+                            <input
+                                type="search"
+                                aria-label="Search by name, date or status"
+                                placeholder="Search by name, date or status"
+                                value=""
+                            />
+                        </div>
+                        <div class="go-field">
+                            <div class="go-input go-select">
+                                <select id=":R2a:" aria-label="Doctor">
+                                    <option value="Doctor: All">Doctor: All</option>
+                                    <option value="Dr. Martin">Dr. Martin</option>
+                                    <option value="Dr. Lefèvre">Dr. Lefèvre</option>
+                                </select>
+                                <span class="go-icon go-icon--chevron-down go-icon--18" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                        <div class="go-field">
+                            <div class="go-input go-select">
+                                <select id=":R3a:" aria-label="Sort">
+                                    <option value="Sort: Last updated">Sort: Last updated</option>
+                                    <option value="Sort: Name">Sort: Name</option>
+                                </select>
+                                <span class="go-icon go-icon--chevron-down go-icon--18" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="go-toolbar">
+                        <div class="go-seg" role="radiogroup" aria-label="Period" data-demo-period="list">
+                            <button
+                                type="button"
+                                role="radio"
+                                aria-checked="false"
+                                class="go-seg__item"
+                                data-period="today"
+                            >
+                                Today
+                            </button>
+                            <button
+                                type="button"
+                                role="radio"
+                                aria-checked="false"
+                                class="go-seg__item"
+                                data-period="week"
+                            >
+                                This week
+                            </button>
+                            <button
+                                type="button"
+                                role="radio"
+                                aria-checked="false"
+                                class="go-seg__item"
+                                data-period="month"
+                            >
+                                Last 30 days
+                            </button>
+                            <button
+                                type="button"
+                                role="radio"
+                                aria-checked="true"
+                                class="go-seg__item is-on"
+                                data-period="custom"
+                            >
+                                Custom
+                            </button>
+                        </div>
+                        <span class="go-meta">1–7 Apr 2025</span>
+                    </div>
+                    <div class="go-toolbar" data-chip-group data-patient-status>
+                        <button type="button" aria-pressed="true" class="go-chip is-on" data-status="All">
+                            All
+                            <span class="go-chip__count">12</span>
+                        </button>
+                        <button type="button" aria-pressed="false" class="go-chip" data-status="Open">
+                            Open
+                            <span class="go-chip__count">5</span>
+                        </button>
+                        <button type="button" aria-pressed="false" class="go-chip" data-status="Minutes done">
+                            Minutes done
+                            <span class="go-chip__count">2</span>
+                        </button>
+                        <button type="button" aria-pressed="false" class="go-chip" data-status="Waiting anapath">
+                            Waiting anapath
+                            <span class="go-chip__count">1</span>
+                        </button>
+                        <button type="button" aria-pressed="false" class="go-chip" data-status="Reco proposal">
+                            Reco proposal
+                            <span class="go-chip__count">1</span>
+                        </button>
+                        <button type="button" aria-pressed="false" class="go-chip" data-status="Reco done">
+                            Reco done
+                            <span class="go-chip__count">3</span>
+                        </button>
+                    </div>
+                    <div class="go-g3">
+                        <article class="go-card go-pcard" data-updated="2025-04-04">
+                            <div class="go-pcard__top">
+                                <h3 class="go-pcard__name">Nicolas Cugnot</h3>
+                                <span class="go-badge go-badge--open">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Open
+                                </span>
+                            </div>
+                            <div class="go-pcard__doctor">Dr. Martin</div>
+                            <div class="go-pcard__foot">
+                                <span class="go-pcard__date">
+                                    <span class="go-icon go-icon--clock go-icon--14" aria-hidden="true"></span>
+                                    Updated Apr 4, 2025
+                                </span>
+                                <a
+                                    href="patient.html"
+                                    class="go-link"
+                                    aria-label="View sample patient record (Nicolas Cugnot)"
+                                >
+                                    Sample details
+                                    <span class="go-icon go-icon--chevron-right go-icon--16" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </article>
+                        <article class="go-card go-pcard" data-updated="2025-04-07">
+                            <div class="go-pcard__top">
+                                <h3 class="go-pcard__name">Marie Dubois</h3>
+                                <span class="go-badge go-badge--minutes-done">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Minutes done
+                                </span>
+                            </div>
+                            <div class="go-pcard__doctor">Dr. Martin</div>
+                            <div class="go-pcard__foot">
+                                <span class="go-pcard__date">
+                                    <span class="go-icon go-icon--clock go-icon--14" aria-hidden="true"></span>
+                                    Updated Apr 7, 2025
+                                </span>
+                                <a
+                                    href="patient.html"
+                                    class="go-link"
+                                    aria-label="View sample patient record (Nicolas Cugnot)"
+                                >
+                                    Sample details
+                                    <span class="go-icon go-icon--chevron-right go-icon--16" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </article>
+                        <article class="go-card go-pcard" data-updated="2025-04-03">
+                            <div class="go-pcard__top">
+                                <h3 class="go-pcard__name">Julien Moreau</h3>
+                                <span class="go-badge go-badge--reco-done">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Reco done
+                                </span>
+                            </div>
+                            <div class="go-pcard__doctor">Dr. Martin</div>
+                            <div class="go-pcard__foot">
+                                <span class="go-pcard__date">
+                                    <span class="go-icon go-icon--clock go-icon--14" aria-hidden="true"></span>
+                                    Updated Apr 3, 2025
+                                </span>
+                                <a
+                                    href="patient.html"
+                                    class="go-link"
+                                    aria-label="View sample patient record (Nicolas Cugnot)"
+                                >
+                                    Sample details
+                                    <span class="go-icon go-icon--chevron-right go-icon--16" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </article>
+                        <article class="go-card go-pcard" data-updated="2025-04-06">
+                            <div class="go-pcard__top">
+                                <h3 class="go-pcard__name">Camille Bernard</h3>
+                                <span class="go-badge go-badge--reco-done">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Reco done
+                                </span>
+                            </div>
+                            <div class="go-pcard__doctor">Dr. Lefèvre</div>
+                            <div class="go-pcard__foot">
+                                <span class="go-pcard__date">
+                                    <span class="go-icon go-icon--clock go-icon--14" aria-hidden="true"></span>
+                                    Updated Apr 6, 2025
+                                </span>
+                                <a
+                                    href="patient.html"
+                                    class="go-link"
+                                    aria-label="View sample patient record (Nicolas Cugnot)"
+                                >
+                                    Sample details
+                                    <span class="go-icon go-icon--chevron-right go-icon--16" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </article>
+                        <article class="go-card go-pcard" data-updated="2025-04-06">
+                            <div class="go-pcard__top">
+                                <h3 class="go-pcard__name">Léa Fontaine</h3>
+                                <span class="go-badge go-badge--minutes-done">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Minutes done
+                                </span>
+                            </div>
+                            <div class="go-pcard__doctor">Dr. Lefèvre</div>
+                            <div class="go-pcard__foot">
+                                <span class="go-pcard__date">
+                                    <span class="go-icon go-icon--clock go-icon--14" aria-hidden="true"></span>
+                                    Updated Apr 6, 2025
+                                </span>
+                                <a
+                                    href="patient.html"
+                                    class="go-link"
+                                    aria-label="View sample patient record (Nicolas Cugnot)"
+                                >
+                                    Sample details
+                                    <span class="go-icon go-icon--chevron-right go-icon--16" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </article>
+                        <article class="go-card go-pcard" data-updated="2025-04-02">
+                            <div class="go-pcard__top">
+                                <h3 class="go-pcard__name">Louis Petit</h3>
+                                <span class="go-badge go-badge--open">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Open
+                                </span>
+                            </div>
+                            <div class="go-pcard__doctor">Dr. Lefèvre</div>
+                            <div class="go-pcard__foot">
+                                <span class="go-pcard__date">
+                                    <span class="go-icon go-icon--clock go-icon--14" aria-hidden="true"></span>
+                                    Updated Apr 2, 2025
+                                </span>
+                                <a
+                                    href="patient.html"
+                                    class="go-link"
+                                    aria-label="View sample patient record (Nicolas Cugnot)"
+                                >
+                                    Sample details
+                                    <span class="go-icon go-icon--chevron-right go-icon--16" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </article>
+                        <article class="go-card go-pcard" data-updated="2025-04-05">
+                            <div class="go-pcard__top">
+                                <h3 class="go-pcard__name">Emma Laurent</h3>
+                                <span class="go-badge go-badge--open">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Open
+                                </span>
+                            </div>
+                            <div class="go-pcard__doctor">Dr. Martin</div>
+                            <div class="go-pcard__foot">
+                                <span class="go-pcard__date">
+                                    <span class="go-icon go-icon--clock go-icon--14" aria-hidden="true"></span>
+                                    Updated Apr 5, 2025
+                                </span>
+                                <a
+                                    href="patient.html"
+                                    class="go-link"
+                                    aria-label="View sample patient record (Nicolas Cugnot)"
+                                >
+                                    Sample details
+                                    <span class="go-icon go-icon--chevron-right go-icon--16" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </article>
+                        <article class="go-card go-pcard" data-updated="2025-04-01">
+                            <div class="go-pcard__top">
+                                <h3 class="go-pcard__name">Hugo Garnier</h3>
+                                <span class="go-badge go-badge--reco-done">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Reco done
+                                </span>
+                            </div>
+                            <div class="go-pcard__doctor">Dr. Lefèvre</div>
+                            <div class="go-pcard__foot">
+                                <span class="go-pcard__date">
+                                    <span class="go-icon go-icon--clock go-icon--14" aria-hidden="true"></span>
+                                    Updated Apr 1, 2025
+                                </span>
+                                <a
+                                    href="patient.html"
+                                    class="go-link"
+                                    aria-label="View sample patient record (Nicolas Cugnot)"
+                                >
+                                    Sample details
+                                    <span class="go-icon go-icon--chevron-right go-icon--16" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </article>
+                        <article class="go-card go-pcard" data-updated="2025-04-04">
+                            <div class="go-pcard__top">
+                                <h3 class="go-pcard__name">Zoé Roux</h3>
+                                <span class="go-badge go-badge--reco-proposal">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Reco proposal
+                                </span>
+                            </div>
+                            <div class="go-pcard__doctor">Dr. Martin</div>
+                            <div class="go-pcard__foot">
+                                <span class="go-pcard__date">
+                                    <span class="go-icon go-icon--clock go-icon--14" aria-hidden="true"></span>
+                                    Updated Apr 4, 2025
+                                </span>
+                                <a
+                                    href="patient.html"
+                                    class="go-link"
+                                    aria-label="View sample patient record (Nicolas Cugnot)"
+                                >
+                                    Sample details
+                                    <span class="go-icon go-icon--chevron-right go-icon--16" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </article>
+                        <article class="go-card go-pcard" data-updated="2025-04-03">
+                            <div class="go-pcard__top">
+                                <h3 class="go-pcard__name">Arthur Girard</h3>
+                                <span class="go-badge go-badge--open">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Open
+                                </span>
+                            </div>
+                            <div class="go-pcard__doctor">Dr. Lefèvre</div>
+                            <div class="go-pcard__foot">
+                                <span class="go-pcard__date">
+                                    <span class="go-icon go-icon--clock go-icon--14" aria-hidden="true"></span>
+                                    Updated Apr 3, 2025
+                                </span>
+                                <a
+                                    href="patient.html"
+                                    class="go-link"
+                                    aria-label="View sample patient record (Nicolas Cugnot)"
+                                >
+                                    Sample details
+                                    <span class="go-icon go-icon--chevron-right go-icon--16" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </article>
+                        <article class="go-card go-pcard" data-updated="2025-04-04">
+                            <div class="go-pcard__top">
+                                <h3 class="go-pcard__name">Chloé Mercier</h3>
+                                <span class="go-badge go-badge--waiting-anapath">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Waiting anapath
+                                </span>
+                            </div>
+                            <div class="go-pcard__doctor">Dr. Martin</div>
+                            <div class="go-pcard__foot">
+                                <span class="go-pcard__date">
+                                    <span class="go-icon go-icon--clock go-icon--14" aria-hidden="true"></span>
+                                    Updated Apr 4, 2025
+                                </span>
+                                <a
+                                    href="patient.html"
+                                    class="go-link"
+                                    aria-label="View sample patient record (Nicolas Cugnot)"
+                                >
+                                    Sample details
+                                    <span class="go-icon go-icon--chevron-right go-icon--16" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </article>
+                        <article class="go-card go-pcard" data-updated="2025-04-05">
+                            <div class="go-pcard__top">
+                                <h3 class="go-pcard__name">Paul Lambert</h3>
+                                <span class="go-badge go-badge--open">
+                                    <span class="go-badge__dot" aria-hidden="true"></span>
+                                    Open
+                                </span>
+                            </div>
+                            <div class="go-pcard__doctor">Dr. Martin</div>
+                            <div class="go-pcard__foot">
+                                <span class="go-pcard__date">
+                                    <span class="go-icon go-icon--clock go-icon--14" aria-hidden="true"></span>
+                                    Updated Apr 5, 2025
+                                </span>
+                                <a
+                                    href="patient.html"
+                                    class="go-link"
+                                    aria-label="View sample patient record (Nicolas Cugnot)"
+                                >
+                                    Sample details
+                                    <span class="go-icon go-icon--chevron-right go-icon--16" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                    <p class="go-empty" role="status" hidden>
+                        No patients match these filters. Try another search or choose a different status.
+                    </p>
+                    <nav class="go-pager" aria-label="Pagination" hidden>
+                        <span class="go-pager__info" aria-live="polite" aria-atomic="true">
+                            Showing all 12 sample patients
+                        </span>
+                        <div class="go-pager__btns">
+                            <button
+                                type="button"
+                                data-page="previous"
+                                disabled
+                                class="go-btn go-btn--secondary go-btn--s"
+                            >
+                                Previous
+                            </button>
+                            <button
+                                type="button"
+                                data-page="1"
+                                class="go-pager__n is-on"
+                                aria-current="page"
+                                aria-label="Page 1"
+                            >
+                                1
+                            </button>
+                            <button type="button" data-page="2" class="go-pager__n" aria-label="Page 2">2</button>
+                            <button type="button" data-page="next" class="go-btn go-btn--secondary go-btn--s">
+                                Next
+                            </button>
+                        </div>
+                    </nav>
+                </div>
+            </main>
+        </div>
+        <script src="js/components.js" defer></script>
+        <script src="js/demo.js" defer></script>
+    </body>
+</html>
